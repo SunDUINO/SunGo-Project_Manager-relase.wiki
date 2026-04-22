@@ -46,7 +46,7 @@ Jeśli Twój projekt korzysta z interfejsów graficznych, zainstaluj odpowiedni�
 [ ] VS Code zainstalowany
 [ ] Oficjalna wtyczka Go (gopls) zainstalowana
 [ ] Kompilator Go zainstalowany i dostępny w PATH
-[ ] TDM-GCC 64-bit 10.3.0 zainstalowany i dostępny w PATH
+[ ] GCC – MSYS2 MinGW-w64 zainstalowany i dostępny w PATH
 [ ] PowerShell 7 (Core) zainstalowany
 [ ] Git zainstalowany
 [ ] (Opcjonalnie) Fyne / Raylib-go dla projektów GUI
