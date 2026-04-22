@@ -1,7 +1,7 @@
 # SunGo Project Manager 
 to kompleksowe rozszerzenie dla Visual Studio Code, które wspiera pełny cykl życia projektu w języku Go 
-– od błyskawicznego tworzenia struktury, przez budowanie i testowanie, aż po zaawansowaną analizę wydajności
-- stworzone z myślą o wygodzie i porządku w kodzie. 
+– od błyskawicznego tworzenia struktury, przez budowanie i testowanie, aż po zaawansowaną analizę wydajności. 
+Zostało stworzone z myślą o wygodzie i porządku w kodzie.
 
 ![SunGo Demo](https://forum.lothar-team.pl//ext/dmzx/imageupload/img-files/48/06be103/0d1f4b0/5e6c00051b6d3d97748d476b36fb2910.gif)
 
