@@ -1,21 +1,27 @@
-### 🌍 Language / Język
-* **[[English Version|Home-EN]]**
-* **[[Wersja Polska|Home-PL]]**
+### 🏠 [[Main Menu|Home]]
 
 ---
 
 ### 📖 Documentation (EN)
+* [[Introduction|Home-EN]]
+* [[Installation and requirements | Instalation-EN]]
+* [[Getting Started|Started-EN]]
 * [[Cross-Compilation|Cross-Compilation-EN]]
 * [[Profiler (pprof)|Profiler-EN]]
 * [[SunGo Macro PAD |SunGO-Macro-PAD-EN]]
-* [[Changelog|Changelog]]
-* [[License|License]]
 
 ---
 
 ### 📖 Dokumentacja (PL)
-* [[Kompilacja Skrośna|Cross-Compilation-PL]]
+* [[Wprowadzenie|Home-PL]]
+* [[Instalacja i wymagania|Instalation-PL]]
+* [[Pierwsze Kroki|Started-PL]]
+* [[Cross Kompilacja|Cross-Compilation-PL]]
 * [[Profiler (pprof)|Profiler-PL]]
 * [[SunGo Macro PAD |SunGO-Macro-PAD-PL]]
-* [[Lista zmian|Changelog]]
-* [[Licencja|License]]
+
+---
+
+### 🛠️ Common
+* [[Changelog|Changelog]]
+* [[License|License]]
