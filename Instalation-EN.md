@@ -47,7 +47,7 @@ If your project uses graphical interfaces, install the relevant library:
 [ ] VS Code installed
 [ ] Go official extension (gopls) installed
 [ ] Go compiler installed and in PATH
-[ ] TDM-GCC 64-bit 10.3.0 installed and in PATH
+[ ] GCC – MSYS2 MinGW-w64 installed and in PATH
 [ ] PowerShell 7 (Core) installed
 [ ] Git installed
 [ ] (Optional) Fyne / Raylib-go for GUI projects
