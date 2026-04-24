@@ -10,7 +10,8 @@
 * [[Profiler (pprof)|Profiler-EN]]
 * [[SunGo Macro PAD |SunGO-Macro-PAD-EN]]
 
-### 📖 Whats New  (EN)
+### 📖 Whats New ?
+* [[v2.1.0|v2.1.0]]
 
 ---
 
@@ -22,8 +23,8 @@
 * [[Profiler (pprof)|Profiler-PL]]
 * [[SunGo Macro PAD |SunGO-Macro-PAD-PL]]
 
-### 📖 co nowego  (EN)
-
+### 📖 Co nowego ?
+* [[v2.1.0|v2.1.0]]
 ---
 
 ### 🛠️ Common
