@@ -10,6 +10,8 @@
 * [[Profiler (pprof)|Profiler-EN]]
 * [[SunGo Macro PAD |SunGO-Macro-PAD-EN]]
 
+### 📖 Whats New  (EN)
+
 ---
 
 ### 📖 Dokumentacja (PL)
@@ -19,6 +21,8 @@
 * [[Cross Kompilacja|Cross-Compilation-PL]]
 * [[Profiler (pprof)|Profiler-PL]]
 * [[SunGo Macro PAD |SunGO-Macro-PAD-PL]]
+
+### 📖 co nowego  (EN)
 
 ---
 
