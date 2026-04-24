@@ -11,7 +11,7 @@
 * [[SunGo Macro PAD |SunGO-Macro-PAD-EN]]
 
 ### 📖 Whats New ?
-* [[v2.1.0|v2.1.0]]
+* [[v2.1.0|v2.1.0-EN]]
 
 ---
 
