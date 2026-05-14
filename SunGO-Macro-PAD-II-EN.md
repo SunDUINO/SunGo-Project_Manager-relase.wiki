@@ -17,7 +17,7 @@ Below is a complete description for anyone wishing to build their own unit. The 
 * **Display:** 1.54" TFT 240x240 SPI with ST7789 controller.
 * **Microcontroller:** **RP2040** board (recommended: Pimoroni PGA2040, Waveshare RP2040 Zero, or compatible).
 * **Wiring:** Thin wires; optionally, a piece of Ethernet cable (works great as stiff wire for matrix connections).
-* **Case:** 3D Printed. Project uses this model: [SunGo MacroPAD on MakerWorld](https://makerworld.com/pl/models/109775#profileId-1092486).
+* **Case:** 3D printed. The design features a modified model from version 1. Required files can be found on GitHub: https://github.com/SunDUINO/SunGo-Project_Manager-relase/tree/main/hardware/SunGO_PAD_v2/3D
 
 ---
 
