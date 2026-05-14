@@ -18,7 +18,7 @@ Poniżej znajduje się kompletny opis dla osób chcących zbudować własny egze
 * **Wyświetlacz:**  1,54" TFT 240x240 SPI z kontrolerem ST7789
 * **Mikrokontroler:** Płytka z układem **RP2040** (rekomendowane: Pimoroni PGA2040, Waveshare RP2040 Zero lub inne zgodne).
 * **Okablowanie:** Cienkie przewody, opcjonalnie kawałek skrętki komputerowej (świetnie nadaje się jako sztywny drut do łączenia matrycy).
-* **Obudowa:** Wydruk 3D. W projekcie wykorzystano model: [SunGo MacroPAD na MakerWorld](https://makerworld.com/pl/models/109775#profileId-1092486).
+* **Obudowa:** Wydruk 3D. W projekcie wykorzystano zmodyfikowany model, używany w wersji 1.  Potrzebne pliki dostępne na Githubie https://github.com/SunDUINO/SunGo-Project_Manager-relase/tree/main/hardware/SunGO_PAD_v2/3D
 
 ---
 ## Pimoroni PGA2040
