@@ -1,6 +1,7 @@
 # [BUILD] SunGo MacroPAD v2 — 
 
-![MacroPAD v2](../../image/MacroPADv2.png)
+<img width="928" height="534" alt="MacroPADv2" src="https://github.com/user-attachments/assets/2fec5078-b2ae-4ce5-bd3b-23c87a2f9e98" />
+
 
 How to build your own 3x3 + 3 pad with RGB, dual encoders, and a 240x240 LCD. This is an evolution of the previous v1 version.
 
@@ -151,5 +152,9 @@ Drag and drop the .uf2 file onto this drive. Once successfully flashed, the Macr
 
 Keycaps
 If you are using a Bambu Lab printer with an AMS system (e.g., A1 model), you will find dedicated multi-color keycap projects in the attachments for a professional finish.
+
+### Firmware and STL to 3D print File:
+
+https://github.com/SunDUINO/SunGo-Project_Manager-relase/tree/main/hardware/SunGO_PAD_v2
 
 ### SunGo MacroPAD v2 Project — 2026
