@@ -9,6 +9,7 @@
 * [[Cross-Compilation|Cross-Compilation-EN]]
 * [[Profiler (pprof)|Profiler-EN]]
 * [[SunGo Macro PAD |SunGO-Macro-PAD-EN]]
+* [[SunGo Macro PAD II |SunGO-Macro-PAD-II-EN]]
 
 ### 📖 Whats New ?
 * [[v2.4.3|v2.4.3-EN]]
@@ -27,6 +28,7 @@
 * [[Cross Kompilacja|Cross-Compilation-PL]]
 * [[Profiler (pprof)|Profiler-PL]]
 * [[SunGo Macro PAD |SunGO-Macro-PAD-PL]]
+* [[SunGo Macro PAD II |SunGO-Macro-PAD-II-PL]]
 
 ### 📖 Co nowego ?
 * [[v2.4.3|v2.4.3]]
