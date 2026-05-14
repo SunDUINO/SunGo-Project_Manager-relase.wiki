@@ -157,9 +157,10 @@ Przeciągnij i upuść plik .uf2 na ten dysk. Po poprawnym wgraniu, MacroPAD zre
 Keycapy
 Jeśli korzystasz z drukarki Bambu Lab z systemem AMS (np. model A1), w załączniku znajdziesz dedykowane projekty keycapów, które pozwolą Ci na estetyczne wykończenie projektu.
 
-Pliki firmware i STL do projektu:
+### Pliki firmware i STL do druku 3D projektu SunGo MacroPAD v2  — 2026:
+
 https://github.com/SunDUINO/SunGo-Project_Manager-relase/tree/main/hardware/SunGO_PAD_v2
 
-Projekt SunGo MacroPAD v2  — 2026
+
 
 
