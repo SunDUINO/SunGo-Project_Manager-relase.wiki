@@ -153,8 +153,8 @@ Drag and drop the .uf2 file onto this drive. Once successfully flashed, the Macr
 Keycaps
 If you are using a Bambu Lab printer with an AMS system (e.g., A1 model), you will find dedicated multi-color keycap projects in the attachments for a professional finish.
 
-### Firmware and STL to 3D print File:
+### Firmware and STL to 3D print File for SunGo MacroPAD v2 Project — 2026:
 
 https://github.com/SunDUINO/SunGo-Project_Manager-relase/tree/main/hardware/SunGO_PAD_v2
 
-### SunGo MacroPAD v2 Project — 2026
+
