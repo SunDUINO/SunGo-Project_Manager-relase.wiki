@@ -1,7 +1,147 @@
-# Changelog – SunGo Project Manager
+## [2.4.3] - 2026-05-13
 
-[EN] All notable changes to the "SunGo Project Manager" extension are documented in this file.  
-[PL] Wszystkie istotne zmiany w rozszerzeniu "SunGo Project Manager" są dokumentowane w tym pliku.
+## ✨ New Features & Improvements / Nowe Funkcje i Usprawnienia
+
+- **Firmware Update Panel (MacroPAD II) / Panel aktualizacji firmware:** Added a dedicated "Firmware Update" panel within the SunGO MacroPAD II configuration settings. This allows users to check for OTA updates and enter bootloader mode (RPI-RP2) directly from the UI. / Dodano dedykowany panel "Firmware Update" w ustawieniach konfiguracji SunGO MacroPAD II. Panel umożliwia sprawdzanie dostępności aktualizacji OTA oraz przejście w tryb bootloadera (RPI-RP2) bezpośrednio z poziomu interfejsu.
+
+- **UI Integration / Integracja interfejsu:** The firmware update panel is now seamlessly integrated into the Version 2 settings window, streamlining the hardware update process. / Panel aktualizacji firmware jest teraz bezpośrednio zintegrowany z oknem ustawień wersji 2, co znacznie upraszcza proces aktualizacji sprzętu.
+
+- **Automated Firmware Updates / Automatyczna aktualizacja firmware:** Introduced a seamless "One-Click Update" system. When a new version is available, clicking the UPDATE button automatically downloads the latest .uf2 file from GitHub and flashes it onto the RP2040. / Wprowadzono system aktualizacji "jednym kliknięciem". Jeśli dostępna jest nowa wersja, kliknięcie przycisku UPDATE automatycznie pobiera najnowszy plik .uf2 z GitHub i wgrywa go na RP2040.
+
+
+- **Real-time Progress & Auto-Restart / Postęp w czasie rzeczywistym i Auto-Restart:** Added a visual progress bar in the PadSettings panel to monitor the update status. Upon completion, the MacroPAD II restarts automatically with the new firmware active. / W panelu PadSettings dodano pasek postępu monitorujący proces aktualizacji. Po zakończeniu operacji pad automatycznie uruchamia się ponownie z nowym oprogramowaniem.
+
+## Manual Downgrade & Recovery / Ręczny downgrade i odzyskiwanie:
+
+- The Bootloader button in the UI can be used to manually enter programming mode if a firmware downgrade is necessary. / Przycisk Bootloader w interfejsie służy do ręcznego wejścia w tryb programowania, jeśli zajdzie potrzeba powrotu do starszej wersji firmware.
+
+- **Emergency Mode:** For recovery, hold keys 9+10+12 while connecting the USB cable to force bootloader mode (RPI-RP2). / Tryb awaryjny: W celach ratunkowych przytrzymaj klawisze 9+10+12 podczas podłączania kabla USB, aby wymusić tryb bootloadera (RPI-RP2).
+
+
+## [2.4.2] - 2026-05-09
+
+### 🔧 Fixes & Hardware / Poprawki i Sprzęt
+
+- **Firmware Version via USB Descriptor / Wersja firmware z deskryptora USB:** Replaced the unreliable HID command  approach with a direct read of `bcdDevice` from the USB descriptor. The plugin now reads the firmware version instantly upon device connection — no HID round-trip, no timeouts, no queue blocking. / Zastąpiono zawodny mechanizm komendy HID  bezpośrednim odczytem pola `bcdDevice` z deskryptora USB. Wtyczka odczytuje wersję firmware natychmiast po podłączeniu urządzenia — bez komunikacji HID, timeoutów i blokowania kolejki.
+
+- **Firmware 5.6.0 Compatibility / Kompatybilność z Firmware 5.6.0:** Requires Firmware v5.6.0 available on GitHub. / Wymagany Firmware v5.6.0 dostępny w repozytorium GitHub.
+
+- **HID Queue Stability / Stabilność kolejki HID:** Removed blocking `readTimeout` and async `once('data')` listener from the firmware version request, eliminating the pad freeze when opening the settings panel. / Usunięto blokujący `readTimeout` i asynchroniczny listener `once('data')` z zapytania o wersję firmware, eliminując zawieszanie pada przy otwieraniu panelu ustawień.
+
+---
+
+## [2.4.0] - 2026-05-04
+
+### Added & Hardware / Dodano i Sprzęt
+
+- **Custom Tool Mapping (A/B/C) / Mapowanie narzędzi (A/B/C):** Added support for extra physical keys A, B, and C on the SunGo Macro PAD II. Users can now assign frequently used SunGO Tools for instant hardware-triggered access. / Dodano obsługę dodatkowych klawiszy fizycznych A, B i C w SunGo Macro PAD II. Użytkownicy mogą teraz przypisywać często używane narzędzia SunGO Tools do przycisków, zapewniając sobie błyskawiczny dostęp sprzętowy.
+
+- **PAD II Settings Panel / Panel ustawień PAD II:** Introduced a new, dedicated configuration interface for visual management of Macro PAD II key assignments and behavior. / Wprowadzono nowy, dedykowany interfejs konfiguracyjny do wizualnego zarządzania przypisaniami i zachowaniem klawiszy Macro PAD II.
+
+- **Firmware 5.4 Compatibility / Kompatybilność z Firmware 5.4:** Full support for the new A/B/C key reports. Requires Firmware v5.4 available on GitHub. / Pełna obsługa nowych raportów dla klawiszy A/B/C. Wymagany Firmware v5.4 dostępny w repozytorium GitHub.
+
+---
+
+## [2.3.9] - 2026-05-03
+
+### 🛠 Fixes & Integration / Poprawki i Integracja
+
+- **Expanded Key Control / Pełna kontrola klawiszy:** Fixed color picker synchronization for keys 10, 11, and 12, ensuring full RGB support across the entire 12-key layout[cite: 3]. / Naprawiono synchronizację selektorów kolorów dla klawiszy 10, 11 i 12, zapewniając pełne wsparcie RGB dla całego układu 12 klawiszy.
+
+- **High-Visibility Alerts / Czytelne alerty:** Implemented a new, high-contrast "ERROR !!" screen on the LCD, featuring a full-screen red background and large-scale typography for immediate status feedback. / Wdrożono nową, kontrastową planszę „ERROR !!” na LCD z pełnoekranowym czerwonym tłem i dużą typografią, zapewniającą natychmiastową informację o błędzie.
+
+- **Linux Compatibility / Kompatybilność z Linux:** Resolved device recognition issues on Linux by updating `udev` rules and USB descriptors for the new hardware ID (cafe:5050). / Rozwiązano problemy z rozpoznawaniem urządzenia w systemie Linux poprzez aktualizację reguł `udev` oraz deskryptorów USB dla nowego ID sprzętowego (cafe:5050).
+
+- **Display Logic Refinement / Dopracowanie logiki wyświetlacza:** Improved the state machine in `display.c` to ensure a smooth transition and automatic return to the Gopher idle screen after clearing status messages. / Udoskonalono maszynę stanów w `display.c`, zapewniając płynne przejście i automatyczny powrót do ekranu bezczynności z Gopherem po wyczyszczeniu komunikatów statusu.
+
+
+---
+
+## [2.3.8] - 2026-05-03
+
+### 🚀 SunGO PAD v2 & Adaptive UI / SunGO PAD v2 i Adaptacyjne UI
+
+- **Hardware Evolution / Ewolucja sprzętu:** Officially introduced the SunGO PAD v2 prototype, featuring an expanded 12-key layout and rotary encoders and LCD Display. / Oficjalne wprowadzenie prototypu SunGO PAD v2, wyposażonego w rozszerzony układ 12 klawiszy, enkodery obrotowe i wyswietlacz LCD.
+
+- **Adaptive Interface / Adaptacyjny interfejs:** The configuration panel now dynamically switches between 9-key (v1) and 12-key (v2) layouts based on detected hardware. / Panel konfiguracyjny dynamicznie przełącza się między układem 9-klawiszowym (v1) a 12-klawiszowym (v2) na podstawie wykrytego sprzętu.
+
+- **Experimental Firmware / Testowe oprogramowanie:** Deployment of dedicated testing firmware for the v2 revision to support early development and testing. / Wdrożenie dedykowanego oprogramowania testowego dla rewizji v2 w celu wsparcia wczesnego rozwoju i testów.
+
+- **Visual Status Indicators / Wizualne wskaźniki statusu:** Enhanced the UI with dedicated indicators for the new macro keys (10, 11, 12) in the expanded layout. / Wzbogacono UI o dedykowane wskaźniki dla nowych klawiszy makr (10, 11, 12) w rozszerzonym układzie.
+
+---
+
+### [2.3.7] - 2026-04-30
+
+### 🛠️ Hardware Intelligence & Optimization / Inteligencja sprzętowa i optymalizacja
+
+- **Advanced Device Detection / Zaawansowane wykrywanie urządzeń:** Implemented a robust version recognition system for SunGo MacroPAD series. The extension now automatically distinguishes between **v1 (fw.4.0)** and the new **MacroPAD II** by analyzing PIDs and Serial Numbers. / Wprowadzono inteligentny system rozpoznawania wersji SunGo MacroPAD. Rozszerzenie automatycznie rozróżnia model **v1 (fw.4.0)** od nowego **MacroPAD II** na podstawie analizy identyfikatorów PID oraz numerów seryjnych.
+
+- **Dynamic Connection Messaging / Dynamiczne komunikaty połączenia:** Updated the localization engine to provide version-specific welcome messages. Users are now greeted with precise hardware information upon connection. / Zaktualizowano silnik lokalizacji, aby wyświetlać komunikaty powitalne dopasowane do konkretnej wersji urządzenia. Użytkownicy otrzymują teraz precyzyjną informację o modelu sprzętu tuż po jego podłączeniu.
+
+- **Code Refactoring & Stability / Refaktoryzacja i stabilność kodu:** Optimized the HID polling logic and improved conditional hardware checks to prevent false-positive detection. Cleaned up the core communication class for better performance. / Zoptymalizowano logikę odpytywania HID oraz poprawiono warunkowe sprawdzanie sprzętu, eliminując błędne wykrycia. Przeprowadzono refaktoryzację głównej klasy komunikacyjnej, zwiększając wydajność działania.
+
+- **Path Handling Refinement / Optymalizacja obsługi ścieżek:** Improved the automated shortcut creation process for Windows and Linux, ensuring smoother integration with the system's PATH environment. / Udoskonalono proces automatycznego tworzenia skrótów dla systemów Windows i Linux, zapewniając lepszą integrację ze zmiennymi środowiskowymi PATH.
+
+---
+
+[2.3.6] - 2026-04-26
+
+### 🚀 Visual Identity & Navigation / Identyfikacja wizualna i nawigacja
+
+- **Dynamic Brand Banner / Dynamiczny baner marki:** Integrated a new SVG-based SunGo logo with a smooth hover animation. The sun rotates interactively, enhancing the extension's visual experience. / Zintegrowano nowe logo SunGo oparte na formacie SVG z płynną animacją po najechaniu kursorem. Słońce obraca się interaktywnie, podnosząc estetykę wizualną rozszerzenia.
+
+- **Quick Access Resources / Skróty do zasobów:** Added a centralized navigation hub within the logo view, providing one-click access to WikiDOC, the Lothar TeaM forum, and the official GitHub repository. / Dodano centrum nawigacji w widoku logo, zapewniające dostęp jednym kliknięciem do WikiDOC, forum Lothar TeaM oraz oficjalnego repozytorium GitHub.
+
+- **Refined Layout Symmetry / Poprawiona symetria układu:** Optimized the sidebar interface with a centered, minimalist link structure for better readability and professional look. / Zoptymalizowano interfejs paska bocznego poprzez wyśrodkowaną, minimalistyczną strukturę linków, zapewniając lepszą czytelność i profesjonalny wygląd.
+
+---
+
+[2.3.5] - 2026-04-25
+
+🚀 Enhanced / Udoskonalono – Gopher Visibility & Code Health
+Gopher Interactive Alerts / Interaktywne alerty Gophera: Gopher now detects Code Review errors in real-time and presents them directly in a speech bubble for immediate visibility. / Gopher wykrywa teraz błędy z Code Review w czasie rzeczywistym i prezentuje je bezpośrednio w dymku, zapewniając ich natychmiastową widoczność.
+
+Code Cleanliness Insights / Wskaźnik czystości kodu: The assistant now informs you via a speech bubble about the overall cleanliness and health of your code based on static analysis. / Asystent informuje teraz w dymku o ogólnej czystości i kondycji kodu na podstawie analizy statycznej.
+
+---
+
+[2.3.0] - 2026-04-25
+
+### 🚀 Enhanced / Udoskonalono – Code Review & Gopher Integration
+
+- **Smart Suggestions / Inteligentne podpowiedzi:** The Code Review panel now provides actionable hints and common solutions for issues detected by static analysis tools. / Panel Code Review wyświetla teraz praktyczne wskazówki i typowe rozwiązania dla problemów wykrytych przez narzędzia analizy statycznej.
+
+- **Gopher Assistant Reaction / Integracja z Gopherem:** The Gopher assistant is now integrated with `staticcheck`. It dynamically reacts to detected errors and warnings, offering contextual support and refactoring advice. / Asystent Gopher został zintegrowany z `staticcheck`. Dynamicznie reaguje na błędy i ostrzeżenia, oferując kontekstowe wsparcie i porady dotyczące refaktoryzacji.
+
+- **SunGo Pad Visual Status / Statusy SunGo Pad:** Integrated analysis results with SunGo Pad hardware. Statuses are now represented by intuitive color coding on the device, providing immediate physical feedback on code health. / Zintegrowano wyniki analizy z urządzeniem SunGo Pad. Statusy są teraz reprezentowane przez intuicyjne kolory na urządzeniu, zapewniając natychmiastowy fizyczny feedback o stanie kodu.
+
+- **Streamlined Tools / Uproszczone narzędzia:** Removed `go vet` from the SunGo Tools panel to eliminate redundancy (its checks are covered by advanced linters) and improve performance. / Usunięto `go vet` z panelu SunGo Tools, aby wyeliminować powtarzające się wyniki (jego funkcje są pokrywane przez zaawansowane lintery) i poprawić wydajność.
+
+- **UI Refinement / Odświeżenie UI:** Updated the Code Review interface to support new status indicators and improved readability of tool suggestions. / Odświeżono interfejs Code Review, wprowadzając nowe wskaźniki statusu oraz poprawiając czytelność sugestii narzędziowych.
+
+---
+
+[2.1.0] - 2026-04-21
+
+### 🔍 Added / Dodano – Code Review Panel
+
+- **Code Review Panel:** A comprehensive static code analysis panel accessible from the SunGo Tools panel. / Kompleksowy panel statycznej analizy kodu dostępny z panelu SunGo Tools.
+
+- **Multi-Tool Support:** Runs three popular Go analysis tools in parallel or individually: / Obsługa trzech popularnych narzędzi do analizy Go uruchamianych równolegle lub indywidualnie:
+  - **go vet** – Go's built-in static analysis / wbudowana analiza statyczna Go
+  - **staticcheck** – Advanced static analysis with 100+ checks / zaawansowana analiza statyczna z ponad 100 sprawdzeniami
+  - **golangci-lint** – Fast linter aggregator / szybki agregator linterów
+
+- **Real-time Tool Status:** Visual indicators show which tools are available (green dot) or not installed (gray). / Wizualne wskaźniki pokazujące dostępność narzędzi (zielona kropka) lub brak instalacji (szare).
+
+- **Interactive Results:** Issues are displayed in a scrollable list with severity icons (❌ errors, ⚠️ warnings, ℹ️ info). Click any issue to jump directly to the file and line. / Interaktywna lista wyników z ikonami ważności. Kliknij problem, aby przejść bezpośrednio do pliku i linii.
+
+- **Filtering & Search:** Filter issues by severity or search by file/message content. / Filtrowanie problemów według ważności lub wyszukiwanie po pliku/treści wiadomości.
+
+- **Gopher Integration:** The Gopher assistant reacts to analysis results – confetti 🎉 when no issues found, sad state 😢 when errors are detected. / Asystent Gopher reaguje na wyniki analizy – confetti 🎉 gdy brak problemów, smutny stan 😢 gdy wykryto błędy.
+
+- **NLS Support / Obsługa NLS:** All labels, buttons, and messages fully translated to Polish and English. / Wszystkie etykiety, przyciski i komunikaty w pełni przetłumaczone na język polski i angielski.
 
 
 [2.0.0] - 2026-04-21
