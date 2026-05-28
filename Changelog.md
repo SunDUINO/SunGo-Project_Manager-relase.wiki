@@ -1,3 +1,82 @@
+# Changelog – SunGo Project Manager
+
+[EN] All notable changes to the "SunGo Project Manager" extension are documented in this file.  
+[PL] Wszystkie istotne zmiany w rozszerzeniu "SunGo Project Manager" są dokumentowane w tym pliku.
+
+
+---
+## [2.5.2] - 2026-05-28
+
+### Fixed & Optimized / Poprawiono i Zoptymalizowano
+- **[EN]** Fixed Raw USB communication issues.
+- **[PL]** Poprawiono komunikację Raw USB.
+- **[EN]** Improved the firmware installer and updater for MacroPAD II.
+- **[PL]** Poprawiono instalator i aktualizator firmware dla MacroPAD II.
+- **[EN]** Optimized RAM usage during large data packet buffering.
+- **[PL]** Zoptymalizowano zużycie pamięci RAM podczas buforowania dużych pakietów danych.
+- **[EN]** Enhanced background thread stability for HID device detection.
+- **[PL]** Poprawiono stabilność wątków tła odpowiedzialnych za detekcję urządzeń HID.
+---
+
+
+## [2.5.1] - 2026-05-20
+
+### Added / Dodano
+- **[EN]** Added a dedicated configuration file for advanced rotary encoder customization.
+- **[PL]** Dodano dedykowany plik konfiguracyjny do zaawansowanej parametryzacji enkoderów obrotowych.
+
+### Fixed & Optimized / Poprawiono i Zoptymalizowano
+- **[EN]** Fixed minor bugs in NLS translation keys and refined overall localization accuracy.
+- **[PL]** Poprawiono drobne błędy w kluczach tłumaczeń NLS oraz zwiększono dokładność lokalizacyjną interfejsu.
+- **[EN]** Comprehensive code refactoring, architectural cleanup, and significant performance optimizations.
+- **[PL]** Kompleksowa refaktoryzacja kodu, czyszczenie strukturalne oraz znaczące optymalizacje wydajnościowe.
+
+
+---
+
+## [2.5.0] - 2026-05-17
+
+### Added / Dodano
+- **[EN]** Added new configuration elements in `padSettings2` to dynamically enable/disable rotary encoders and map custom functions to the S1 and S2 hardware keys.
+- **[PL]** Dodano nowe elementy konfiguracyjne w `padSettings2` umożliwiające włączanie/wyłączanie enkoderów oraz przypisywanie własnych funkcji dla klawiszy sprzętowych S1 i S2.
+
+### Changed / Zmieniono
+- **[EN]** Replaced hardcoded string literals and UI descriptions with centralized NLS (Native Language Support) translation keys.
+- **[PL]** Zastąpiono zahardkodowane opisy interfejsu kluczami tłumaczeń systemu NLS (Native Language Support).
+
+### Fixed & Optimized / Poprawiono i Zoptymalizowano
+- **[EN]** Deep architectural refactoring, cleanup, and performance optimization of the `padDevice` communication layer.
+- **[PL]** Gruntowny refaktoring, czyszczenie oraz optymalizacja wydajnościowa warstwy komunikacyjnej `padDevice`.
+
+---
+
+## [2.4.6] - 2026-05-17
+
+## 🎛️ Rotary Encoders Optimization & Refactoring / Optymalizacja i Refaktoryzacja Enkoderów Obrotowych
+
+- **[EN]** Improved the handling of encoder commands (`ENC0` and `ENC1`): command `X` now initializes/enables the encoders, `K1`/`K2` handle Clockwise (CW) and Counter-Clockwise (CCW) rotation codes for both units, and command `S` manages encoder push-button actions.
+- **[PL]** Poprawiono obsługę komend enkoderów (`ENC0` i `ENC1`): komenda `X` odpowiada za włączenie enkoderów, `K1`/`K2` obsługują kody obrotu CW i CCW dla enkodera 0 i 1, natomiast komenda `S` obsługuje akcje zintegrowanych przycisków.
+
+- **[EN]** Conducted extensive code refactoring and performance optimization to ensure faster execution and lower latency in hardware-to-software communication.
+- **[PL]** Przeprowadzono gruntowny refaktoring oraz optymalizację wydajności kodu, co przekłada się na szybsze działanie i mniejsze opóźnienia w komunikacji na linii urządzenie-oprogramowanie.
+
+---
+
+## [2.4.5] - 2026-05-15
+
+## 🎛️ Rotary Encoders Configuration / Konfiguracja Enkoderów Obrotowych
+
+- **[EN]** Added full support for configuring two independent rotary encoders (left and right knobs) with dual-direction detection (CW - Clockwise / CCW - Counter-Clockwise).
+- **[PL]** Dodano pełne wsparcie dla konfiguracji dwóch niezależnych enkoderów obrotowych (lewe i prawe pokrętło) z wykrywaniem obu kierunków obrotu (CW - zgodnie z ruchem wskazówek zegara / CCW - przeciwnie do ruchu wskazówek zegara).
+
+- **[EN]** Implemented `saveEncoderAction` and `applyEncoderConfig` message handlers to store custom actions in global state and transmit the configuration directly to the MacroPAD II hardware.
+- **[PL]** Zaimplementowano obsługę komunikatów `saveEncoderAction` oraz `applyEncoderConfig` w celu zapisywania niestandardowych akcji w stanie globalnym i przesyłania konfiguracji bezpośrednio do urządzenia MacroPAD II.
+
+- **[EN]** Integrated a dedicated UI section for encoder mapping with NLS translation support, enabling tactical controls like scrolling, cursor movement, volume adjustment, and brightness switching.
+- **[PL]** Zintegrowano dedykowaną sekcję UI do mapowania enkoderów z pełną obsługą tłumaczeń NLS, umożliwiając przypisywanie takich akcji jak przewijanie, ruch kursora, regulacja głośności czy zmiana jasności.
+
+---
+
 ## [2.4.3] - 2026-05-13
 
 ## ✨ New Features & Improvements / Nowe Funkcje i Usprawnienia
