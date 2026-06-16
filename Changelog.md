@@ -3,6 +3,79 @@
 [EN] All notable changes to the "SunGo Project Manager" extension are documented in this file.  
 [PL] Wszystkie istotne zmiany w rozszerzeniu "SunGo Project Manager" są dokumentowane w tym pliku.
 
+## [2.6.0] - 2026-06-16
+
+### Added / Dodano
+
+- **[EN]** Added dropdown lists for intuitive option selection and implemented a reliable configuration persistence mechanism within the Pad Settings panel.
+- **[PL]** Dodano rozwijalne listy wyboru w ustawieniach pada oraz zaimplementowano mechanizm trwałego zapisu zmienionych konfiguracji.
+
+### Fixed / Poprawiono
+
+- **[EN]** Fixed command parsing for encoder hardware keys S1 and S2, assigning them as special keys with dynamically modified payload support.
+- **[PL]** Naprawiono parsowanie komend dla klawiszy sprzętowych S1 i S2 enkoderów, przypisując je jako klawisze specjalne z obsługą modyfikowanej zawartości.
+- **[EN]** Resolved operational issues with the programmable upper encoder (ENC 1) to ensure precise tracking and stability.
+- **[PL]** Poprawiono działanie oraz precyzję programowalnego enkodera górnego (ENC 1).
+- **[EN]** Corrected hardware command invocation routines and refined shortcut alias assignment logic.
+- **[PL]** Poprawiono mechanizm wywoływania komend sprzętowych oraz logikę przypisywania aliasów.
+
+### Optimized / Zoptymalizowano
+
+- **[EN]** Conducted extensive architectural cleanup and refactoring to improve core codebase maintainability and execution velocity.
+- **[PL]** Przeprowadzono gruntowne czyszczenie strukturalne oraz refaktoryzację kodu w celu zwiększenia czytelności i szybkości działania aplikacji.
+- **[EN]** Enhanced system resource utilization and enforced stricter type safety across hardware communication layers.
+- **[PL]** Zoptymalizowano zużycie zasobów systemowych oraz zaostrzono kontrolę typów w warstwach komunikacji niskopoziomowej.
+
+---
+
+## [2.5.6] - 2026-06-16
+
+### Fixed / Poprawiono
+
+- **[EN]** Fixed translation errors and corrected typos across various UI language versions.
+- **[PL]** Naprawiono błędy w tłumaczeniach oraz poprawiono literówki w różnych wersjach językowych interfejsu użytkownika.
+- **[EN]** Resolved minor bugs and overall software stability issues.
+- **[PL]** Usunięto drobne błędy oraz poprawiono ogólną stabilność działania oprogramowania.
+
+### Optimized / Zoptymalizowano
+
+- **[EN]** Performance optimizations and general quality-of-life improvements.
+- **[PL]** Zoptymalizowano wydajność oraz wprowadzono ogólne poprawki zwiększające komfort użytkowania (QoL).
+
+---
+
+## [2.5.5] - 2026-06-08
+
+### Changed / Zmieniono
+
+- **[EN]** Assigned ENC 0 function to the Mouse Wheel by default.
+- **[PL]** Domyślnie przypisano funkcję ENC 0 do kółka myszy (Mouse Wheel).
+
+### Fixed / Poprawiono
+
+- **[EN]** Improved firmware update handling and stability.
+- **[PL]** Poprawiono obsługę oraz stabilność procesu aktualizacji oprogramowania układowego (firmware).
+
+
+### Optimized / Zoptymalizowano
+
+- **[EN]** Enhanced plugin loading speed and reduced initialization time.
+- **[PL]** Zoptymalizowano szybkość ładowania wtyczki oraz skrócono czas inicjalizacji.
+- **[EN]** Minor memory management improvements and general code refactoring.
+- **[PL]** Drobne usprawnienia w zarządzaniu pamięcią oraz ogólna refaktoryzacja kodu.
+- **[EN]** Standardized and cleaned up the historical changelog structure for full EN/PL bilingual alignment.
+- **[PL]** Ujednolicono i uporządkowano strukturę historycznych wpisów w changelogu w celu pełnego dostosowania do standardu dwujęzycznego EN/PL.
+
+---
+
+## [2.5.3] - 2026-06-01
+
+### Optimized / Zoptymalizowano
+
+- **[EN]** Fixed little bugs in NLS translation keys and refined overall localization accuracy.
+- **[PL]** Poprawiono drobne błędy w kluczach tłumaczeń NLS oraz zwiększono dokładność lokalizacyjną interfejsu.
+- **[EN]** Architectural cleanup, and significant performance optimizations.
+- **[PL]** Czyszczenie strukturalne oraz znaczące optymalizacje wydajnościowe. 
 
 ---
 ## [2.5.2] - 2026-05-28
