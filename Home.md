@@ -22,7 +22,7 @@
 
 **SunGo** to profesjonalne rozszerzenie dla Visual Studio Code, stworzone by usprawnić każdy etap pracy z językiem Go. Od błyskawicznego tworzenia struktury projektu, po zaawansowaną kompilację skrośną CGO i profilowanie wydajności.
 
-### 🌟 Najważnioejsze funkcje
+### 🌟 Najważniejsze funkcje
 * **Szablony projektów:** Klonuj i inicjalizuj projekty Go z Git w kilka sekund.
 * **Wsparcie CGO:** Automatyczna kompilacja skrośna dla Windows, Linux i macOS.
 * **Smart Profiling:** Zintegrowane narzędzia `pprof` do analizy CPU i pamięci.
