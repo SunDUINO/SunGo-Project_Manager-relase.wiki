@@ -9,8 +9,6 @@
 * **First Run:** Upon launch, select or create your root workspace folder.
 * **Workspace Management:** You can switch or manage your workspace anytime using the project tree view in the SunGo side panel (click the **SunGo sun icon** on the left Activity Bar).
 
-<img width="413" height="558" alt="Zrzut ekranu 2026-07-26 192504" src="https://github.com/user-attachments/assets/6c50e499-bf66-4c18-a43c-aa460dc3a959" />
-
 
 #### Project Structure
 When creating a new Go project via **SunGo Project Manager**, the extension generates a clean, modular directory tree layout:
@@ -36,6 +34,8 @@ When creating a new Go project via **SunGo Project Manager**, the extension gene
 
 
 - **Create Project:** Click SunGo Creator on the status bar (or use the dedicated SunGO MacroPAD button), enter your project name, and select your preferred header style.
+
+<img width="413" height="558" alt="Zrzut ekranu 2026-07-26 192504" src="https://github.com/user-attachments/assets/6c50e499-bf66-4c18-a43c-aa460dc3a959" />
 
 - **Run:** Click Go RUN on the status bar (or SunGO MacroPAD I or II) to execute your application quickly.
 
