@@ -23,7 +23,7 @@ Przy tworzeniu nowego projektu za pomocą SunGo Project Manager, kreator generuj
 
 ```
 
-####Szybki Start
+#### Szybki Start
 
 - **Utwórz projekt:** Kliknij SunGo Creator na dolnym pasku statusu (lub użyj dedykowanego przycisku na kontrolerze SunGO MacroPAD), podaj nazwę projektu i wybierz styl nagłówka.
 
