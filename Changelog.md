@@ -3,6 +3,7 @@
 [EN] All notable changes to the "SunGo Project Manager" extension are documented in this file.  
 [PL] Wszystkie istotne zmiany w rozszerzeniu "SunGo Project Manager" są dokumentowane w tym pliku.
 
+---
 ## [2.7.9] - 2026-07-24
 
 ### Fixed / Poprawiono -- Encoder Zero-Value Handling / Obsługa zerowych raportów enkodera
