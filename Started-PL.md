@@ -5,6 +5,9 @@
 
 * **Zarządzanie przestrzenią:** Przestrzeń roboczą możesz w każdej chwili zmienić z poziomu drzewa projektów — wystarczy kliknąć ikonę słoneczka SunGo na lewym pasku narzędzi VS Code (Activity Bar).
 
+<img width="349" height="414" alt="Zrzut ekranu 2026-07-26 192549" src="https://github.com/user-attachments/assets/cfc30d79-56b2-477b-a9f4-ba80a02f6a11" />
+
+
 ####Struktura Projektu
 Przy tworzeniu nowego projektu za pomocą SunGo Project Manager, kreator generuje przejrzystą, modułową strukturę katalogów:
 
@@ -29,6 +32,9 @@ Przy tworzeniu nowego projektu za pomocą SunGo Project Manager, kreator generuj
 
 
 - **Utwórz projekt:** Kliknij SunGo Creator na dolnym pasku statusu (lub użyj dedykowanego przycisku na kontrolerze SunGO MacroPAD), podaj nazwę projektu i wybierz styl nagłówka.
+
+<img width="413" height="558" alt="Zrzut ekranu 2026-07-26 192504" src="https://github.com/user-attachments/assets/f1c71e82-6fd9-4f3f-b166-1274e1819599" />
+
 
 - **Uruchomienie (Run):** Kliknij Go RUN na pasku statusu (lub na SunGO MacroPAD I lub II), aby sprawnie wywołać swój program.
 
