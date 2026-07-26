@@ -25,15 +25,14 @@ The **SUNGO TOOLS** side panel provides a suite of specialized utilities designe
 <img width="1267" height="908" alt="Zrzut ekranu 2026-07-26 192948" src="https://github.com/user-attachments/assets/8cc1c473-eeb8-4b34-acf4-d600f27b02d7" />
 
 * 📏 **Code Metrics** – Calculates key software metrics such as lines of code (LOC), complexity, and test coverage.
-<img width="727" height="328" alt="Zrzut ekranu 2026-07-26 193055" src="https://github.com/user-attachments/assets/c41072e2-1274-44aa-9d21-40e800c145ed" />
+<img width="1280" height="830" alt="Zrzut ekranu 2026-07-26 193010" src="https://github.com/user-attachments/assets/ec0f0504-2236-492c-a091-22ee5146abc7" />
+
 
 * 📓 **Project Notes** – Quick access to the workspace note-taking system (`.vscode/sungo_notes.md`) for tasks and logs.
 <img width="727" height="328" alt="Zrzut ekranu 2026-07-26 193055" src="https://github.com/user-attachments/assets/7bd3ae5f-515c-4534-b4bf-ec8b6d3d2783" />
 
-* ✏️ **H
+* ✏️ **Header Generator** – Generates and inserts custom ASCII binary header comments into your Go source files.
 <img width="1284" height="900" alt="Zrzut ekranu 2026-07-26 193119" src="https://github.com/user-attachments/assets/b4c4c9d5-576a-4d32-b0f1-46bad651dd37" />
-eader Generator** – Generates and inserts custom ASCII binary header comments into your Go source files.
-
 * ⚡ **Go Generate** – Triggers standard Go code generation directives (`go generate`) directly from the editor interface.
 <img width="1286" height="309" alt="Zrzut ekranu 2026-07-26 193146" src="https://github.com/user-attachments/assets/f107f073-d32c-46af-af80-44974b5463a7" />
 
