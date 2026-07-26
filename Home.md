@@ -32,3 +32,4 @@
 
 ---
 *Created with ❤️ by SunRiver (LotharTeaM)*
+*Supported with 📄 by gufim (LotharTeaM)* — assistance in creating and maintaining documentation
