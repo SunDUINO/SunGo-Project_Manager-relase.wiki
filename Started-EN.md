@@ -25,6 +25,9 @@ When creating a new Go project via **SunGo Project Manager**, the extension gene
 
 ### Quick Start Workflow
 
+<img width="869" height="31" alt="Zrzut ekranu 2026-07-26 185758" src="https://github.com/user-attachments/assets/c1deaf38-539e-4603-b4e2-24f81791ebe1" />
+
+
 - **Create Project:** Click SunGo Creator on the status bar (or use the dedicated SunGO MacroPAD button), enter your project name, and select your preferred header style.
 
 - **Run:** Click Go RUN on the status bar (or SunGO MacroPAD I or II) to execute your application quickly.
