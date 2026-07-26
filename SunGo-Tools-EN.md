@@ -1,0 +1,24 @@
+<img width="326" height="319" alt="Zrzut ekranu 2026-07-26 185612" src="https://github.com/user-attachments/assets/5b12f27f-b048-4f23-95c6-426f9f423529" />
+
+## 🛠️ SunGo Tools 
+
+---
+
+
+The **SUNGO TOOLS** side panel provides a suite of specialized utilities designed to optimize, analyze, and manage your Go projects seamlessly:
+
+* 📊 **Binary Analyzer** – Analyzes compiled binaries to inspect file size, embedded structures, and executable properties.
+* 🔍 **Code Review** – Performs automated code inspection to detect potential issues, anti-patterns, and improve code quality.
+* 🔄 **Build Diff** – Compares different build iterations and binary versions to track size changes and output variations.
+* 📦 **Dependencies** – Visualizes and manages Go module dependencies (`go.mod` / `go.sum`) for clean project maintenance.
+* 📈 **Profiler** – Integrates performance profiling tools to analyze CPU, memory usage, and execution bottlenecks.
+* 📏 **Code Metrics** – Calculates key software metrics such as lines of code (LOC), complexity, and test coverage.
+* 📓 **Project Notes** – Quick access to the workspace note-taking system (`.vscode/sungo_notes.md`) for tasks and logs.
+* ✏️ **Header Generator** – Generates and inserts custom ASCII binary header comments into your Go source files.
+* ⚡ **Go Generate** – Triggers standard Go code generation directives (`go generate`) directly from the editor interface.
+* 📑 **Snippet Manager** – Organizes, previews, and inserts reusable Go code snippets to speed up development.
+* ☁️ **Publish Any File to Any Repo** – Directly commits and publishes selected files or build artifacts to remote repositories.
+* 📖 **Go Doc Viewer** – Displays interactive Go package documentation and godoc references right inside VS Code.
+* 🐙 **Project from GitHub** – Quickly clone, bootstrap, and configure Go repositories directly from GitHub.
+
+---
