@@ -25,13 +25,13 @@ When creating a new Go project via **SunGo Project Manager**, the extension gene
 
 ### Quick Start Workflow
 
-##Create Project:## Click SunGo Creator on the status bar (or use the dedicated SunGO MacroPAD button), enter your project name, and select your preferred header style.
+- **Create Project:** Click SunGo Creator on the status bar (or use the dedicated SunGO MacroPAD button), enter your project name, and select your preferred header style.
 
-##Run:## Click Go RUN on the status bar (or SunGO MacroPAD I or II) to execute your application quickly.
+- **Run:** Click Go RUN on the status bar (or SunGO MacroPAD I or II) to execute your application quickly.
 
-##Debug:## Press F5 to start standard Go debugging session (auto-configured via launch.json).
+- **Debug:** Press F5 to start standard Go debugging session (auto-configured via launch.json).
 
-##Build:## Click Go BUILD to generate an optimized binary with stripped debug symbols (-s -w) inside the bin/ folder.
+- **Build:** Click Go BUILD to generate an optimized binary with stripped debug symbols (-s -w) inside the bin/ folder.
 
-##Track Notes:## Use the automatically created .vscode/sungo_notes.md file to keep track of tasks, ideas, and execution errors.
+- **Track Notes:** Use the automatically created .vscode/sungo_notes.md file to keep track of tasks, ideas, and execution errors.
 
