@@ -25,6 +25,9 @@ Przy tworzeniu nowego projektu za pomocą SunGo Project Manager, kreator generuj
 
 #### Szybki Start
 
+<img width="869" height="31" alt="Zrzut ekranu 2026-07-26 185758" src="https://github.com/user-attachments/assets/7ee6605a-40e6-4977-a9ec-c47f1c7700db" />
+
+
 - **Utwórz projekt:** Kliknij SunGo Creator na dolnym pasku statusu (lub użyj dedykowanego przycisku na kontrolerze SunGO MacroPAD), podaj nazwę projektu i wybierz styl nagłówka.
 
 - **Uruchomienie (Run):** Kliknij Go RUN na pasku statusu (lub na SunGO MacroPAD I lub II), aby sprawnie wywołać swój program.
