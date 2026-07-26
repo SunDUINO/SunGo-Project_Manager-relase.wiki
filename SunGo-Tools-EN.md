@@ -42,6 +42,7 @@ The **SUNGO TOOLS** side panel provides a suite of specialized utilities designe
 * ☁️ **Publish Any File to Any Repo** – Directly commits and publishes selected files or build artifacts to remote repositories.
 * 📖 **Go Doc Viewer** – Displays interactive Go package documentation and godoc references right inside VS Code.
 <img width="648" height="817" alt="Zrzut ekranu 2026-07-26 193347" src="https://github.com/user-attachments/assets/28291fa1-54f5-4772-ae99-771e58f666b0" />
+
 * 🐙 **Project from GitHub** – Quickly clone, bootstrap, and configure Go repositories directly from GitHub.
 <img width="1280" height="566" alt="Zrzut ekranu 2026-07-26 193412" src="https://github.com/user-attachments/assets/0f03a077-dea2-4dfd-bca9-3b66950c5423" />
 
