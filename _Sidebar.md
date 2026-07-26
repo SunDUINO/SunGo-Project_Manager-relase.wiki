@@ -8,6 +8,7 @@
 * [[Getting Started|Started-EN]]
 * [[Cross-Compilation|Cross-Compilation-EN]]
 * [[Profiler (pprof)|Profiler-EN]]
+* [[SunGO Tools|SunGo-Tools-EN]]
 * [[SunGo Macro PAD |SunGO-Macro-PAD-EN]]
 * [[SunGo Macro PAD II |SunGO-Macro-PAD-II-EN]]
 
@@ -31,6 +32,7 @@
 * [[Pierwsze Kroki|Started-PL]]
 * [[Cross Kompilacja|Cross-Compilation-PL]]
 * [[Profiler (pprof)|Profiler-PL]]
+* [[SunGO Narzedzia|SunGo-Tools-PL]]
 * [[SunGo Macro PAD |SunGO-Macro-PAD-PL]]
 * [[SunGo Macro PAD II |SunGO-Macro-PAD-II-PL]]
 
