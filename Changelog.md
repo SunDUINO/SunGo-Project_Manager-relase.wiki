@@ -3,6 +3,222 @@
 [EN] All notable changes to the "SunGo Project Manager" extension are documented in this file.  
 [PL] Wszystkie istotne zmiany w rozszerzeniu "SunGo Project Manager" są dokumentowane w tym pliku.
 
+## [2.7.9] - 2026-07-24
+
+### Fixed / Poprawiono -- Encoder Zero-Value Handling / Obsługa zerowych raportów enkodera
+
+- **[EN]** Fixed an issue where idle or zero-value HID reports (`value === 0`) from the encoder were erroneously processed as counter-clockwise rotation, preventing accidental trigger of CCW actions (e.g. zoom out).
+- **[PL]** Naprawiono błąd, w którym jałowe raporty HID o wartości zerowej (`value === 0`) z enkodera były błędnie interpretowane jako obrót w lewo, co zapobiega przypadkowemu wyzwalaniu akcji CCW (np. pomniejszaniu).
+
+### Added / Dodano -- Function Navigation via Encoder / Nawigacja po funkcjach za pomocą enkodera
+
+- **[EN]** Added next/previous function navigation actions (`next_function` / `prev_function`) assignable to encoder turns, allowing rapid jumping between function definitions within the active file.
+- **[PL]** Dodano obsługę nawigacji po funkcjach (następna / poprzednia funkcja) dla pokrętła enkodera, umożliwiającą szybkie przeskakiwanie pomiędzy definicjami funkcji w aktywnym pliku.
+
+---
+
+## [2.7.8] - 2026-07-23
+
+### Fixed / Poprawiono -- Linux HID Handling / Obsługa HID Linux
+
+- **[EN]** Fixed an issue on Linux where scrolling the wheel (Encoder 0) falsely triggered the second encoder's button by implementing strict HID report filtering for shared `hidraw` paths.
+- **[PL]** Naprawiono błąd w systemie Linux, w którym użycie rolki (Encoder 0) błędnie aktywowało przycisk drugiego enkodera, poprzez wdrożenie rygorystycznego filtrowania raportów HID dla współdzielonych ścieżek `hidraw`.
+
+### Added / Dodano
+
+- **[EN]** Added detection for shared endpoints and explicit dropping of standard mouse and keyboard reports (IDs 1, 2, 3), ensuring only valid `0x04` encoder payloads are processed.
+- **[PL]** Dodano wykrywanie współdzielonych punktów końcowych oraz jawne odrzucanie standardowych raportów myszy i klawiatury (ID 1, 2, 3), co gwarantuje przetwarzanie wyłącznie prawidłowych pakietów enkodera z prefiksem `0x04`.
+
+---
+## [2.7.4] - [2.7.7] - 2026-07-23
+
+### ⚠️ Test Build (Pre-release)
+### ⚠️ Wersje Testowe (Pre-release)
+
+- **[EN]** Unofficial experimental release available on GitHub. This build is intended specifically for verifying the correct reading of the `Report ID` and `Payload` structure in **HID RAW** mode.
+
+**Known Issues:**
+* Incorrect behavior of encoders on Linux operating systems.
+
+------------
+
+- **[PL]** Nieoficjalne wydanie eksperymentalne udostępnione na GitHubie. Wersja ta jest przeznaczona wyłącznie do weryfikacji poprawności odczytu `Report ID` oraz struktury `Payload` w trybie **HID RAW**.
+
+**Znane problemy:**
+* Nieprawidłowe zachowanie enkoderów w systemach z rodziny Linux.
+
+---
+
+## [2.7.3] - 2026-07-19
+
+### Fixed / Naprawiono -- Encoder Input Architecture (ENC1 / SW0 / SW1)
+
+- **[EN]** Redesigned the input path for ENC1 rotation and SW0/SW1 push events, replacing the previous simulated F13–F24 keypress approach with a dedicated raw HID input channel (Report ID 4, on an isolated vendor-defined Usage Page). The previous approach relied on the host OS correctly mapping extended function keys (F13–F24) to keyboard events before VS Code's `keybindings` contribution could intercept them — a mapping that Windows generally handles out of the box but that Linux (X11 and Wayland) frequently does not, depending on distribution, desktop environment, and kernel version. This made encoder actions unreliable or entirely non-functional depending on the user's platform.
+
+  With this release, the firmware 5.9.3 pushes raw rotation/press events directly over a second, read-only HID interface, and the extension consumes them and resolves the assigned action locally, without any dependency on OS-level key capture. This removes the platform dependency entirely and applies uniformly across Windows, Linux, and macOS.
+
+  During Windows validation, two related defects surfaced and were corrected:
+  1. The extension's hardware-connect routine initialized the HID connection twice in sequence; the encoder event listener was attached to the first (short-lived) handle, which was then closed and replaced before any physical input occurred — silently discarding all encoder/switch events. The listener is now bound at the point the handle is created, guaranteeing it always tracks the live connection.
+  2. On Windows, `node-hid` prefixes incoming report buffers with the Report ID byte, shifting all subsequent field offsets by one relative to what the firmware sends; this caused every event to be misread as an unrecognized source. Offset detection is now automatic and platform-independent.
+
+  Encoder assignment in Settings (action-per-direction for ENC1, action-per-press for SW0/SW1) is unchanged from the user's perspective — only the underlying transport was replaced.
+
+  **Status:** verified end-to-end on Windows. Linux validation is in progress; macOS validation is pending.
+
+- **[PL]** Przeprojektowano ścieżkę obsługi zdarzeń obrotu ENC1 oraz naciśnięć SW0/SW1, zastępując dotychczasowe podejście oparte na symulowanych klawiszach F13–F24 dedykowanym kanałem surowych raportów HID (Report ID 4, na wydzielonym, niestandardowym Usage Page). Poprzednie rozwiązanie wymagało, aby system operacyjny poprawnie zmapował rozszerzone klawisze funkcyjne (F13–F24) na zdarzenia klawiatury, zanim mechanizm `keybindings` wtyczki VS Code mógł je przechwycić — mapowanie, które Windows zwykle obsługuje bez dodatkowej konfiguracji, ale które na Linuksie (X11 i Wayland) często zawodzi, w zależności od dystrybucji, środowiska graficznego i wersji jądra. Powodowało to niestabilne działanie enkodera lub jego całkowity brak działania w zależności od platformy użytkownika.
+
+  Od tej wersji firmware 5.9.3 wysyła surowe zdarzenia obrotu/naciśnięcia bezpośrednio przez drugi, przeznaczony tylko do odczytu interfejs HID, a wtyczka odbiera je i lokalnie rozstrzyga przypisaną akcję, bez żadnej zależności od przechwytywania klawiszy na poziomie systemu. Eliminuje to zależność platformową całkowicie i działa jednolicie na Windows, Linux i macOS.
+
+  Podczas testów na Windows ujawniono i naprawiono dwa powiązane błędy:
+  1. Procedura wykrywania sprzętu w wtyczce inicjalizowała połączenie HID dwukrotnie pod rząd; nasłuchiwacz zdarzeń enkodera był podpinany do pierwszego, krótkotrwałego uchwytu, który następnie był zamykany i zastępowany, zanim doszło do jakiejkolwiek fizycznej interakcji — co powodowało ciche odrzucanie wszystkich zdarzeń enkodera/przycisków. Nasłuchiwacz jest teraz podpinany w momencie tworzenia uchwytu, co gwarantuje, że zawsze śledzi aktywne połączenie.
+  2. Na Windows biblioteka `node-hid` poprzedza przychodzące bufory raportów bajtem Report ID, przesuwając wszystkie kolejne pola o jeden bajt względem tego, co wysyła firmware; powodowało to błędne odczytanie każdego zdarzenia jako nierozpoznanego źródła. Wykrywanie przesunięcia jest teraz automatyczne i niezależne od platformy.
+
+  Przypisywanie akcji w Ustawieniach (akcja per kierunek dla ENC1, akcja per naciśnięcie dla SW0/SW1) pozostaje bez zmian z perspektywy użytkownika — zmienił się wyłącznie mechanizm transportu.
+
+  **Status:** zweryfikowano end-to-end na Windows. Weryfikacja na Linux w toku; weryfikacja na macOS oczekująca.
+
+---
+## [2.7.2] 
+
+- Testing wersion -- 
+---
+
+## [2.7.1] - 2026-07-18
+
+### Optimized / Zoptymalizowano -- Project Notes / Notatki projektu
+
+- **[EN]** Fully integrated the Project Notes layout, interactive markdown checkboxes, and execution error boundaries with the native NLS localization architecture  for seamless multilingual support.
+- **[PL]** W pełni zintegrowano szablon struktury notatek, interaktywne pola wyboru (checkboxy) oraz obsługę błędów wykonawczych z natywną architekturą lokalizacji NLS , zapewniając płynne wsparcie wielojęzyczne.
+
+---
+
+## [2.7.0] - 2026-07-16
+
+### Fixed & Optimized / Poprawiono i Zoptymalizowano  -- Github templates 
+
+- **[EN]** Resolved an issue where the extension output console would freeze after creating a project structure by decoupling log rendering from filesystem cleanup, ensuring complete log compilation and `go mod init` output visibility.
+- **[PL]** Naprawiono błąd polegający na zawieszaniu konsoli wyjściowej (Output) po wygenerowaniu struktury projektu poprzez uniezależnienie renderowania logów od operacji czyszczenia dysku, co zapewnia pełną widoczność logów oraz procesu `go mod init`.
+- **[EN]** Optimized asynchronous error handling during GitHub template cloning to ensure graceful fallback paths and accurate status synchronization across the SunGo project manager panels.
+- **[PL]** Zoptymalizowano asynchroniczną obsługę błędów podczas klonowania szablonów z serwisu GitHub, gwarantując bezpieczne procedury awaryjne (fallback) oraz stabilną synchronizację statusu w panelu menedżera projektów SunGo.
+
+---
+
+## [2.6.9] 
+
+- Testing wersion -- 
+
+---
+
+## [2.6.8] - 2026-07-13
+
+### Changed / Zmieniono
+
+- **[EN]** Code optimization and performance improvements to ensure smoother application response.
+- **[PL]** Optymalizacja kodu oraz poprawki wydajnościowe zapewniające płynniejsze działanie aplikacji.
+
+### Fixed / Poprawiono
+
+- **[EN]** Fixed various translation and localization issues across the user interface.
+- **[PL]** Poprawiono błędy w tłumaczeniach oraz drobne potknięcia lokalizacyjne w interfejsie użytkownika.
+
+---
+
+## [2.6.7] - 2026-07-07
+
+### Added / Dodano
+
+- **[EN]** Added a contextual link in the Dashboard's Hardware section, shown only when no SunGO MacroPAD is detected, linking directly to the build guide for MacroPAD I and MacroPAD II.
+- **[PL]** Dodano kontekstowy link w sekcji Hardware Dashboardu, wyświetlany wyłącznie gdy nie wykryto żadnego SunGO MacroPAD, prowadzący bezpośrednio do instrukcji budowy MacroPAD I i MacroPAD II.
+
+---
+
+## [2.6.6] - 2026-07-06
+
+### Added / Dodano
+
+- **[EN]** The Dashboard's "Installed Tools" panel now displays live SunGO MacroPAD hardware status, showing the detected version (MacroPAD I or II) and firmware, or a clear "None" indicator when no device is connected.
+- **[PL]** Panel "Installed Tools" w Dashboardzie wyświetla teraz status podłączonego SunGO MacroPAD w czasie rzeczywistym, pokazując wykrytą wersję (MacroPAD I lub II) wraz z wersją firmware, lub czytelny wskaźnik "Brak" gdy urządzenie nie jest podłączone.
+- **[EN]** Reorganized the "Installed Tools" panel into two clearly labeled subsections, Software and Hardware, for improved readability.
+- **[PL]** Podzielono panel "Installed Tools" na dwie czytelnie oznaczone podsekcje, Software i Hardware, dla lepszej przejrzystości.
+
+---
+
+## [2.6.5] - 2026-07-06
+
+### Changed & Fixed / Zmieniono i Poprawiono
+
+- **[EN]** Optimized the execution of the `go run` command triggered from the SunGO MacroPAD.
+- **[PL]** Zoptymalizowano wywołanie komendy `go run` uruchamianej z poziomu urządzenia SunGO MacroPAD.
+- **[EN]** Added new communication commands between the extension and MacroPAD II in preparation for the upcoming firmware 5.9.3 release.
+- **[PL]** Dodano nowe komendy w komunikacji pomiędzy wtyczką a urządzeniem MacroPAD II, przygotowane dla nadchodzącego firmware w wersji 5.9.3.
+- **[EN]** Optimized the communication protocol to significantly improve data transfer speed and overall responsiveness.
+- **[PL]** Zoptymalizowano protokół komunikacyjny, znacznie poprawiając szybkość przesyłania danych i ogólną responsywność działania.
+
+---
+
+## [2.6.4] - 2026-07-03
+
+### Changed & Fixed / Zmieniono i Poprawiono
+
+- **[EN]** General code cleanup and refactoring to improve readability and maintainability.
+- **[PL]** Przeprowadzono porządkowanie kodu w celu poprawy jego czytelności i łatwości utrzymania.
+- **[EN]** Applied fixes and improvements in communication with MacroPAD v2 to ensure compatibility with the recent firmware update to v5.9.2.
+- **[PL]** Wprowadzono poprawki w komunikacji z urządzeniem MacroPAD v2, dostosowujące rozszerzenie do najnowszej aktualizacji firmware w wersji 5.9.2.
+
+---
+
+## [2.6.3] - 2026-06-24
+
+### Fixed / Poprawiono
+
+- **[EN]** Fixed a typo where the non-existent command was called, causing the action to fail silently without execution.
+- **[PL]** Naprawiono literówkę polegającą na wywoływaniu nieistniejącej komendy, co skutkowało brakiem reakcji i cichym pominięciem wykonania polecenia.
+- **[EN]** Fixed the VS Code startup execution sequence: `checkHardware` now detects the pad while `this.context` is null (skipping `restoreDeviceState`), and once `setContext(context)` is invoked via `extension.ts` or `display()`, `restoreDeviceState()` correctly restores the state sequence ('L' + 'C' + 'X'/'Z').
+- **[PL]** Poprawiono kolejność wykonywania ścieżek przy starcie VS Code: `checkHardware` wykrywa pad, gdy `this.context` jest nullem (pomijając `restoreDeviceState`), a po wywołaniu `setContext(context)` z poziomu `extension.ts` lub `display()` następuje poprawne odtworzenie sekwencji stanu (`restoreDeviceState()` -> 'L' + 'C' + 'X'/'Z').
+- **[EN]** Applied general code quality improvements, optimizations, and stability fixes within `PadSettingsView2` and `Encoder` commands.
+- **[PL]** Wprowadzono ogólne poprawki jakościowe, optymalizacje oraz drobne poprawki w obrębie `PadSettingsView2` oraz komend `Encoder`.
+
+---
+
+## [2.6.2] - 2026-06-23
+
+### Added / Dodano
+
+- **[EN]** Introduced a dedicated webview panel displayed when no SunGO MacroPAD is detected, providing connection guidance and a one-click device re-detection mechanism.
+- **[PL]** Dodano dedykowany panel webview, wyświetlany gdy żaden SunGO MacroPAD nie zostanie wykryty, zawierający wskazówki dotyczące połączenia oraz mechanizm ponownego wykrywania urządzenia jednym kliknięciem.
+- **[EN]** Added full bilingual NLS localization keys (`pad.nodevice.*`) for the new no-device panel across both English and Polish language packs.
+- **[PL]** Dodano pełny zestaw dwujęzycznych kluczy lokalizacyjnych NLS (`pad.nodevice.*`) dla nowego panelu braku urządzenia w pakietach językowych angielskim i polskim.
+
+### Fixed / Poprawiono
+
+- **[EN]** Resolved an issue where opening the MacroPAD settings without any device connected would silently fall through to the V1 configuration panel instead of informing the user.
+- **[PL]** Naprawiono błąd, w którym otwarcie ustawień MacroPAD bez podłączonego urządzenia cicho otwierało panel konfiguracji V1 zamiast poinformować użytkownika o braku urządzenia.
+- **[EN]** Improved hardware version detection logic in to explicitly match both the USB Product ID and the device serial number (`SR-2026-4050` for V1, `SR-2026-5050` for V2), with a safe V1 fallback for unrecognized hardware variants.
+- **[PL]** Ulepszono logikę wykrywania wersji sprzętu, by jawnie dopasowywać zarówno USB Product ID, jak i numer seryjny urządzenia (`SR-2026-4050` dla V1, `SR-2026-5050` dla V2), z bezpiecznym fallbackiem do V1 dla nierozpoznanych wariantów sprzętowych.
+- **[EN]** Extended the `openPadSettings` command routing in `extension.ts` to a three-way branch: `NONE` opens the no-device panel, `V2` opens the MacroPAD II settings, and `V1` opens the standard settings view.
+- **[PL]** Rozszerzono routing komendy `openPadSettings` w `extension.ts` do trójnikowego rozgałęzienia: `NONE` otwiera panel braku urządzenia, `V2` otwiera ustawienia MacroPAD II, a `V1` otwiera standardowy panel ustawień.
+- **[EN]** Corrected a CSS layout defect in the no-device panel where a negative `margin-top` value caused the subtitle element to visually overlap the title.
+- **[PL]** Poprawiono błąd układu CSS w panelu braku urządzenia, gdzie ujemna wartość `margin-top` powodowała wizualne nachodzenie elementu podtytułu na tytuł.
+
+---
+
+## [2.6.1] - 2026-06-22
+
+### Fixed / Poprawiono
+
+- **[EN]** Enhanced execution velocity for commands transmitted to MacroPAD II via HID RAW protocols.
+- **[PL]** Zwiększono szybkość działania i wykonywania komend wysyłanych do MacroPAD II przez protokół HID RAW.
+- **[EN]** Conducted general performance fine-tuning to elevate overall system responsiveness.
+- **[PL]** Przeprowadzono ogólne dostrojenie wydajności w celu zwiększenia ogólnej responsywności systemu.
+- **[EN]** Addressed general performance bottlenecks to smooth out overall system responsiveness.
+- **[PL]** Wyeliminowano ogólne wąskie gardła wydajnościowe, zwiększając płynność i responsywność systemu.
+
+### Optimized / Zoptymalizowano
+
+- **[EN]** Streamlined the internal codebase through comprehensive code cleanup for better maintainability.
+- **[PL]** Uporządkowano wewnętrzną strukturę kodu poprzez kompleksowe czyszczenie, poprawiając łatwość jego utrzymania.
+- **[EN]** Executed global performance optimizations to minimize runtime overhead and resource consumption.
+- **[PL]** Przeprowadzono globalną optymalizację działania aplikacji w celu zminimalizowania narzutu systemowego i zużycia zasobów.
 
 ---
 
