@@ -13,6 +13,7 @@
 * [[SunGo Macro PAD II |SunGO-Macro-PAD-II-EN]]
 
 ### 📖 Whats New ?
+* [[v2.9.0|v2.9.0-EN]]
 * [[v2.8.0|v2.8.0-EN]]
 * [[v2.7.9|v2.7.9-EN]]
 * [[v2.7.8|v2.7.8-EN]]
@@ -53,6 +54,7 @@
 * [[SunGo Macro PAD II |SunGO-Macro-PAD-II-PL]]
 
 ### 📖 Co nowego ?
+* [[v2.9.0|v2.9.0]]
 * [[v2.8.0|v2.8.0]]
 * [[v2.7.9|v2.7.9]]
 * [[v2.7.8|v2.7.8]]
