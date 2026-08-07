@@ -1,1 +1,1 @@
-Lothar TEAM Corporation
+Lothar TEAM
