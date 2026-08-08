@@ -1,1 +1,1 @@
-[Lothar TeaM](https://forum.lothar-team.pl/)  
+Copyright (2026) SunRiver/[Lothar TeaM](https://forum.lothar-team.pl/)  
