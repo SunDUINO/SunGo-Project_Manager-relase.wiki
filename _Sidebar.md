@@ -18,6 +18,10 @@
 * [[v2.10.2|v2.10.2-EN]]
 * [[v2.10.1|v2.10.1-EN]]
 * [[v2.10.0|v2.10.0-EN]]
+
+<details>
+<summary><i>...pokaż starsze wersje (EN)</i></summary>
+
 * [[v2.9.2|v2.9.2-EN]]
 * [[v2.9.1|v2.9.1-EN]]
 * [[v2.9.0|v2.9.0-EN]]
@@ -73,6 +77,7 @@
 * [[v0.0.5|v0.0.5-EN]]
 * [[v0.0.4|v0.0.4-EN]]
 
+</details>
 ---
 
 ### 📖 Dokumentacja (PL)
