@@ -20,7 +20,7 @@
 * [[v2.10.0|v2.10.0-EN]]
 
 <details>
-<summary><i>...pokaż starsze wersje (EN)</i></summary>
+<summary><i>... Show previous versions</i></summary>
 
 * [[v2.9.2|v2.9.2-EN]]
 * [[v2.9.1|v2.9.1-EN]]
@@ -96,6 +96,10 @@
 * [[v2.10.2|v2.10.2]]
 * [[v2.10.1|v2.10.1]]
 * [[v2.10.0|v2.10.0]]
+
+<details>
+<summary><i>... Pokaż starsze wersje</i></summary>
+
 * [[v2.9.2|v2.9.2]]
 * [[v2.9.1|v2.9.1]]
 * [[v2.9.0|v2.9.0]]
@@ -151,6 +155,7 @@
 * [[v0.0.5|v0.0.5]]
 * [[v0.0.4|v0.0.4]]
 
+</details>
 ---
 
 ### 🛠️ Common
