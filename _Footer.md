@@ -1,1 +1,1 @@
-Copyright (2026) SunRiver & Gufim /[Lothar TeaM](https://forum.lothar-team.pl/)  
+© 2026 SunRiver & Gufim /[Lothar TeaM](https://forum.lothar-team.pl/)  
