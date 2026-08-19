@@ -1,5 +1,8 @@
 # Welcome to SunGo Project Manager 🚀
 
+<img width="1024" height="572" alt="28eea6fa-1e5c-4926-8491-0902603ab7f1" src="https://github.com/user-attachments/assets/7a0e93e7-c2fd-4f51-b53d-b959052487ce" />
+
+
 [ **English (EN)** ](#-english-version) | [ **Polski (PL)** ](#-wersja-polska)
 
 ---
