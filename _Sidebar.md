@@ -116,7 +116,6 @@
 * [[Wprowadzenie|Home-PL]]
 * [[Instalacja i wymagania|Instalation-PL]]
 * [[Pierwsze Kroki|Started-PL]]
-
 * [[SunGO Narzedzia|SunGo-Tools-PL]]
 
 ### 🛠️ Opcjonalny Sprzęt
