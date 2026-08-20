@@ -15,7 +15,23 @@
 
 * [[Cross-Compilation|Cross-Compilation-EN]]
 * [[Profiler (pprof)|Profiler-EN]]
-
+* [[Binary Analyser|BinaryAnalizer-EN]]
+* [[Dependency Graph|Dependency-EN]]
+* [[Benchmark Runer|Benchmark-EN]]
+* [[Build Diff|BuildDiff-EN]]
+* [[Code Review|CodeReview-EN]]
+* [[Test Coverage Viewer|Coverage-EN]]
+* [[Dependencies|Dependencies-EN]]
+* [[Documentation Generator|DocumentationGen-EN]]
+* [[Fuzz Testing|Fuzz-EN]]
+* [[Project from GitHub Template|GitTemplate-EN]]
+* [[Go Doc Viewer|DocViewer-EN]]
+* [[Go Generate Runner|GenerateRunner-EN]]
+* [[Header Generator|HeaderGen-EN]]
+* [[Code Metrics|CodeMetrics-EN]]
+* [[Project Notes|ProjectNotes-EN]]
+* [[Publish Any File to Any Repo|PublishAnyRepo-EN]]
+* [[Snippet Manager|Snippet-EN]]
 
 
 ### 📖 Whats New ?
@@ -124,8 +140,6 @@
 * [[Project Notes|ProjectNotes-PL]]
 * [[Publish Any File to Any Repo|PublishAnyRepo-PL]]
 * [[Snippet Manager|Snippet-PL]]
-
-
 
 
 ### 📖 Co nowego
