@@ -6,7 +6,7 @@
 
 ---
 
-The side panel **SUNGO TOOLS** offers a suite of specialized tools designed for optimization, analysis, and convenient management of Go projects. If you are using the **SunGO MacroPAD II**, the tool icons assigned to special keys A/B/C as well as S1 and S2 are green, and the specific key assignment is displayed next to each tool. Here is the list of available tools:
+The side panel **SUNGO TOOLS** offers a suite of specialized tools designed for optimization, analysis, and convenient management of Go projects. If you are using the **SunGO MacroPAD II**, the tool icons assigned to special keys **A/B/C** as well as **S1** and **S2** are green, and the specific key assignment is displayed next to each tool. Here is the list of available tools:
 
 * 📊 **Binary Analyzer** – Analyzes compiled binaries to inspect file size, embedded structures, and executable properties.
 * 🔍 **Code Review** – Performs automated code inspection to detect potential issues, anti-patterns, and improve code quality.
