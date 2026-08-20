@@ -3,6 +3,8 @@
 SunGo zawiera wbudowany panel metryk kodu, który skanuje pliki `.go` Twojego projektu i oznacza funkcje oraz pliki, które robią się trudne w utrzymaniu — bez zewnętrznego lintera, wszystko działa lokalnie.  
 Dostęp przez wpis **📊 Code Metrics** w panelu SunGo Tools.
 
+<img width="1280" height="830" alt="Zrzut ekranu 2026-07-26 193010" src="https://github.com/user-attachments/assets/ec0f0504-2236-492c-a091-22ee5146abc7" />
+
 ---
 
 ## 📋 Co jest mierzone
