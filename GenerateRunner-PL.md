@@ -3,6 +3,8 @@
 SunGo zawiera wbudowany runner `go generate`: skanuje projekt w poszukiwaniu dyrektyw `//go:generate`, pozwala uruchamiać je pojedynczo albo wszystkie naraz, i pokazuje output na żywo.  
 Dostęp przez wpis **⚡ Go Generate** w panelu SunGo Tools.
 
+<img width="1286" height="309" alt="Zrzut ekranu 2026-07-26 193146" src="https://github.com/user-attachments/assets/f107f073-d32c-46af-af80-44974b5463a7" />
+
 ---
 
 ## 📋 Krok 1 – Dodaj dyrektywy generate do kodu
