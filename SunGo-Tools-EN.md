@@ -2,7 +2,7 @@
 
 ---
 
-<img width="326" height="319" alt="Zrzut ekranu 2026-07-26 185612" src="https://github.com/user-attachments/assets/5b12f27f-b048-4f23-95c6-426f9f423529" />
+<img width="257" height="447" alt="Zrzut ekranu 2026-08-20 210427" src="https://github.com/user-attachments/assets/0102a96f-85e8-46bb-bc5c-92e320e0b63c" />
 
 ---
 
