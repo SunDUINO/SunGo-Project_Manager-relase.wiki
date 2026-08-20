@@ -3,6 +3,8 @@
 SunGo zawiera wbudowany panel zależności, który wylistuje każdy moduł, od którego zależy Twój projekt — bezpośrednio i pośrednio — pobrany wprost z systemu modułów Go.  
 Dostęp przez wpis **📦 Dependencies** w panelu SunGo Tools.
 
+<img width="1285" height="862" alt="Zrzut ekranu 2026-07-26 192835" src="https://github.com/user-attachments/assets/02aa3c7f-d4e3-4616-a6ad-d2e6d106c27b" />
+
 ---
 
 ## 📋 Co widzisz na ekranie
