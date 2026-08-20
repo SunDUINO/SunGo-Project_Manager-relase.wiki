@@ -6,7 +6,7 @@
 
 ---
 
-Boczny panel **SUNGO TOOLS** oferuje zestaw specjalistycznych narzędzi zaprojektowanych z myślą o optymalizacji, analizie i wygodnym zarządzaniu projektami w języku Go. Jeśli używasz SunGO MacroPAD II ikony narzędzi przypisane do klawiszy specjalnych  A/B/C oraz S1 i S2 są zielone, a obok widać do którego klawisza jest dane narzędzie przypisane. Oto lista dostępnych narzędzi:
+Boczny panel **SUNGO TOOLS** oferuje zestaw specjalistycznych narzędzi zaprojektowanych z myślą o optymalizacji, analizie i wygodnym zarządzaniu projektami w języku Go. Jeśli używasz **SunGO MacroPAD II** ikony narzędzi przypisane do klawiszy specjalnych **A/B/C** oraz **S1** i **S2** są zielone, a obok widać do którego klawisza jest dane narzędzie przypisane. Oto lista dostępnych narzędzi:
 
 * 📊 **Binary Analyzer** – Analizuje skompilowane pliki binarne pod kątem rozmiaru, wbudowanych struktur oraz właściwości pliku wykonywalnego.
 * 🔍 **Code Review** – Przeprowadza automatyczny przegląd kodu w celu wykrycia potencjalnych błędów, antywzorców i poprawy jakości kodu.
@@ -21,5 +21,7 @@ Boczny panel **SUNGO TOOLS** oferuje zestaw specjalistycznych narzędzi zaprojek
 * ☁️ **Publish Any File to Any Repo** – Pozwala na bezpośrednią publikację i wysyłanie wybranych plików lub artefaktów do zewnętrznych repozytoriów.
 * 📖 **Go Doc Viewer** – Wyświetla interaktywną dokumentację pakietów Go oraz referencje godoc bezpośrednio w VS Code.
 * 🐙 **Project from GitHub** – Umożliwia szybkie klonowanie, inicjalizację i konfigurację projektów Go bezpośrednio z serwisu GitHub.
+
+---
 
 Szczegółowe informacje jak z nich korzystać znajdziesz w sekcji 📖 Instrukcje narzędzi.
