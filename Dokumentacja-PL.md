@@ -38,6 +38,8 @@ Za każdym razem, gdy uruchamiasz analizator, całkowity rozmiar binarki jest za
 SunGo zawiera wbudowany moduł do uruchamiania benchmarków oparty na `go test -bench`, z trwałą historią przebiegów, porównaniem przebiegów oraz wykresem trendu wydajności.  
 Dostęp przez wpis **⚡ Benchmarks** w panelu SunGo Tools.
 
+<img width="783" height="1041" alt="Zrzut ekranu 2026-08-10 141642" src="https://github.com/user-attachments/assets/20bb3ea7-5c91-4121-9f46-3c318dd6d9a1" />
+
 ---
 
 ## 📋 Krok 1 – Napisz (albo wygeneruj) benchmarki
@@ -201,6 +203,8 @@ Wyniki są grupowane po narzędziu i pliku, każdy z linią, której dotyczy pro
 
 SunGo zawiera wbudowany panel pokrycia testami oparty na `go test -coverprofile`, z podświetleniem na żywo w edytorze oraz podsumowaniem per plik.  
 Dostęp przez wpis **🧪 Test Coverage** w panelu SunGo Tools.
+
+<img width="1357" height="709" alt="Zrzut ekranu 2026-08-10 141550" src="https://github.com/user-attachments/assets/0c7a1662-afae-4d09-bf22-63bbae84a377" />
 
 ---
 
@@ -494,6 +498,8 @@ Kliknij dowolną zależność, żeby otworzyć jej stronę dokumentacji na pkg.g
 
 SunGo zawiera wbudowany, interaktywny graf zależności oparty na `go mod graph` i `go list -json`, pokazujący zewnętrzne zależności modułów oraz wewnętrzną strukturę pakietów obok siebie.  
 Dostęp przez wpis **🕸️ Dependency Graph** w panelu SunGo Tools.
+
+<img width="898" height="698" alt="Zrzut ekranu 2026-08-10 141759" src="https://github.com/user-attachments/assets/9dc72d73-286a-42f2-a53d-cda72101fc41" />
 
 ---
 
@@ -1250,3 +1256,4 @@ Kliknij **"+ Add Snippet"**, żeby otworzyć edytor: podaj tytuł, krótki opis,
 **Wstawiony snippet ma złe wcięcie** – Snippet jest wstawiany dokładnie tak jak jest, w pozycji kursora; jeśli kursor był już wcięty, kolejne linie mogą mieć podwójne wcięcie — szybkie "Format Document" (`Shift+Alt+F`) zwykle to porządkuje.
 
 **Mój własny snippet zniknął** – Własne snippety są zapisywane per instalacja, nie per projekt. Jeśli zmieniłeś profil VS Code albo przeinstalowałeś rozszerzenie, własne snippety z innego profilu nie przeniosą się automatycznie.
+
