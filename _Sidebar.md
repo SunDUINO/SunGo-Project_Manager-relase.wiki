@@ -110,6 +110,14 @@
 * [[Build Diff|BuildDiff-PL]]
 * [[Code Review|CodeReview-PL]]
 * [[Test Coverage Viewer|Coverage-PL]]
+* [[Dependencies|Dependencies-PL]]
+* [[Documentation Generator|DocumentationGen-PL]]
+* [[Fuzz Testing|Fuzz-PL]]
+* [[Project from GitHub Template|GitTemplate-PL]]
+* [[Go Doc Viewer|DocViewer-PL]]
+* [[Go Generate Runner|GenerateRunner-PL]]
+
+
 
 ### 📖 Co nowego
 * [[v2.12.1|v2.12.1]]
