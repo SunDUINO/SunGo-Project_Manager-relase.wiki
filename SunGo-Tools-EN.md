@@ -2,7 +2,8 @@
 
 ---
 
-<img width="257" height="447" alt="Zrzut ekranu 2026-08-20 210427" src="https://github.com/user-attachments/assets/0102a96f-85e8-46bb-bc5c-92e320e0b63c" />
+<img width="265" height="438" alt="Zrzut ekranu 2026-08-20 215655" src="https://github.com/user-attachments/assets/066e5cfd-abd9-4a66-bc6a-f8d7c8f1176b" />
+
 
 ---
 
@@ -15,8 +16,6 @@ The side panel **SUNGO TOOLS** offers a suite of specialized tools designed for 
 * 🚀 **Benchmarks** – Runs and analyzes Go performance benchmarks to evaluate execution time and memory allocations.
 * 🐞 **Fuzz Testing** – Executes fuzz testing with randomly generated inputs to reveal unexpected panics and vulnerabilities.
 * 📦 **Dependencies** – Visualizes and manages Go module dependencies (`go.mod` / `go.sum`) for clean project maintenance.
-* 🌿 **Dependency Graph** – Renders an interactive tree graph of project dependencies to analyze package relationships.
-* 🚀 **Release Assistant** – Automates release preparation, version tagging, and release artifact packaging.
 * 📈 **Profiler** – Integrates performance profiling tools to analyze CPU, memory usage, and execution bottlenecks.
 * 📏 **Code Metrics** – Calculates key software metrics such as lines of code (LOC), complexity, and overall project stats.
 * 📓 **Project Notes** – Quick access to the workspace note-taking system (`.vscode/sungo_notes.md`) for tasks and logs.
