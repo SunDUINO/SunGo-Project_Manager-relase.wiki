@@ -1,4 +1,4 @@
-## 🛠️ SunGo Tools 
+## 🛠️ SunGo Tools
 
 ---
 
@@ -11,11 +11,17 @@ The side panel **SUNGO TOOLS** offers a suite of specialized tools designed for 
 * 📊 **Binary Analyzer** – Analyzes compiled binaries to inspect file size, embedded structures, and executable properties.
 * 🔍 **Code Review** – Performs automated code inspection to detect potential issues, anti-patterns, and improve code quality.
 * 🔄 **Build Diff** – Compares different build iterations and binary versions to track size changes and output variations.
+* ✔️ **Test Coverage** – Measures and visualizes code coverage levels from unit tests to identify untested code paths.
+* 🚀 **Benchmarks** – Runs and analyzes Go performance benchmarks to evaluate execution time and memory allocations.
+* 🐞 **Fuzz Testing** – Executes fuzz testing with randomly generated inputs to reveal unexpected panics and vulnerabilities.
 * 📦 **Dependencies** – Visualizes and manages Go module dependencies (`go.mod` / `go.sum`) for clean project maintenance.
+* 🌿 **Dependency Graph** – Renders an interactive tree graph of project dependencies to analyze package relationships.
+* 🚀 **Release Assistant** – Automates release preparation, version tagging, and release artifact packaging.
 * 📈 **Profiler** – Integrates performance profiling tools to analyze CPU, memory usage, and execution bottlenecks.
-* 📏 **Code Metrics** – Calculates key software metrics such as lines of code (LOC), complexity, and test coverage.
+* 📏 **Code Metrics** – Calculates key software metrics such as lines of code (LOC), complexity, and overall project stats.
 * 📓 **Project Notes** – Quick access to the workspace note-taking system (`.vscode/sungo_notes.md`) for tasks and logs.
 * ✏️ **Header Generator** – Generates and inserts custom ASCII binary header comments into your Go source files.
+* 📝 **Doc Generator** – Automatically generates clean documentation for your project based on Go code comments and exported symbols.
 * ⚡ **Go Generate** – Triggers standard Go code generation directives (`go generate`) directly from the editor interface.
 * 📑 **Snippet Manager** – Organizes, previews, and inserts reusable Go code snippets to speed up development.
 * ☁️ **Publish Any File to Any Repo** – Directly commits and publishes selected files or build artifacts to remote repositories.
