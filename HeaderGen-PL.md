@@ -3,6 +3,8 @@
 SunGo zawiera wbudowany generator nagłówków plików: wybierz styl, uzupełnij dane autora raz, a potem wstawiaj spójny nagłówek komentarza do dowolnego pliku `.go` — z podglądem na żywo w trakcie pisania.  
 Dostęp przez wpis **✏️ Header Generator** w panelu SunGo Tools.
 
+<img width="1284" height="900" alt="Zrzut ekranu 2026-07-26 193119" src="https://github.com/user-attachments/assets/b4c4c9d5-576a-4d32-b0f1-46bad651dd37" />
+
 ---
 
 ## 🎨 Krok 1 – Wybierz styl
