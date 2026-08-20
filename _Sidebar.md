@@ -106,6 +106,10 @@
 * [[Cross Kompilacja|Cross-Compilation-PL]]
 * [[Profiler (pprof)|Profiler-PL]]
 * [[Binary Analyser|BinaryAnalizer-PL]]
+* [[Benchmark Runer|Benchmark-PL]]
+* [[Build Diff|BuildDiff-PL]]
+* [[Code Review|CodeReview-PL]]
+* [[Test Coverage Viewer|Coverage-PL]]
 
 ### 📖 Co nowego
 * [[v2.12.1|v2.12.1]]
