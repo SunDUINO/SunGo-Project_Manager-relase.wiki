@@ -103,7 +103,7 @@
 
 ### 📖 Instrukcje narzędzi
 
-* [[Cross Kompilacja|Cross-Compilation-PL]]
+* [[Cross-Compilation|Cross-Compilation-PL]]
 * [[Profiler (pprof)|Profiler-PL]]
 * [[Binary Analyser|BinaryAnalizer-PL]]
 * [[Benchmark Runer|Benchmark-PL]]
