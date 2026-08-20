@@ -3,6 +3,8 @@
 SunGo zawiera wbudowany generator projektów: wybierz kuratorowany szablon (albo wskaż dowolne własne repozytorium Git) i dostań świeży, gotowy do kodowania projekt SunGo — z przemianowanym modułem, przemapowanymi importami, bez pozostałości historii Git.  
 Dostęp przez wpis **📦 Project from GitHub Template** w panelu SunGo Tools.
 
+<img width="1280" height="566" alt="Zrzut ekranu 2026-07-26 193412" src="https://github.com/user-attachments/assets/0f03a077-dea2-4dfd-bca9-3b66950c5423" />
+
 ---
 
 ## 📋 Krok 1 – Wybierz źródło
