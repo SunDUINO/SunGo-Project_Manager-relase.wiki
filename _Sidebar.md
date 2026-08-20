@@ -105,6 +105,7 @@
 
 * [[Cross Kompilacja|Cross-Compilation-PL]]
 * [[Profiler (pprof)|Profiler-PL]]
+* [[Binary Analyser|BinaryAnalizer-PL]]
 
 ### 📖 Co nowego
 * [[v2.12.1|v2.12.1]]
