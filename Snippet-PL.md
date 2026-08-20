@@ -3,6 +3,8 @@
 SunGo zawiera wbudowaną bibliotekę gotowych snippetów kodu Go, uporządkowaną w kategorie, oraz możliwość zapisywania własnych.  
 Dostęp przez wpis **✂️ Snippet Manager** w panelu SunGo Tools.
 
+<img width="1289" height="519" alt="Zrzut ekranu 2026-07-26 193211" src="https://github.com/user-attachments/assets/8b3151bd-2b9e-4bf7-bba7-10c28d4d004a" />
+
 ---
 
 ## 🔍 Szukanie snippetu
