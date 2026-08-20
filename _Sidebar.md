@@ -6,12 +6,16 @@
 * [[Introduction|Home-EN]]
 * [[Installation and requirements | Instalation-EN]]
 * [[Getting Started|Started-EN]]
-* [[Cross-Compilation|Cross-Compilation-EN]]
-* [[Profiler (pprof)|Profiler-EN]]
 * [[SunGO Tools|SunGo-Tools-EN]]
 * [[SunGo Macro PAD |SunGO-Macro-PAD-EN]]
 * [[SunGo Macro PAD II |SunGO-Macro-PAD-II-EN]]
-* [[Guides and instructions-EN]]
+
+### 📖 Tools instructions (EN)
+
+* [[Cross-Compilation|Cross-Compilation-EN]]
+* [[Profiler (pprof)|Profiler-EN]]
+
+
 
 ### 📖 Whats New ?
 * [[v2.12.0|v2.12.0-EN]]
@@ -95,6 +99,11 @@
 * [[SunGo Macro PAD |SunGO-Macro-PAD-PL]]
 * [[SunGo Macro PAD II |SunGO-Macro-PAD-II-PL]]
 * [[Dokumentacja-PL]]
+
+### 📖 Instrukcje narzędzi (PL)
+
+* [[Cross Kompilacja|Cross-Compilation-PL]]
+* [[Profiler (pprof)|Profiler-PL]]
 
 ### 📖 Co nowego
 * [[v2.12.0|v2.12.0]]
