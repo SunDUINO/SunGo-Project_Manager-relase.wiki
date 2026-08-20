@@ -3,6 +3,8 @@
 SunGo zawiera wbudowaną przeglądarkę dokumentacji opartą na `go doc`, z wyszukiwarką, historią nawigacji i automatycznym wykrywaniem importów z aktywnego pliku — nie trzeba opuszczać VS Code, żeby sprawdzić bibliotekę standardową albo zależność zewnętrzną.  
 Dostęp przez wpis **📖 Go Doc Viewer** w panelu SunGo Tools.
 
+<img width="648" height="817" alt="Zrzut ekranu 2026-07-26 193347" src="https://github.com/user-attachments/assets/28291fa1-54f5-4772-ae99-771e58f666b0" />
+
 ---
 
 ## 📋 Importy z aktualnego pliku
