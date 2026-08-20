@@ -11,6 +11,7 @@
 * [[SunGO Tools|SunGo-Tools-EN]]
 * [[SunGo Macro PAD |SunGO-Macro-PAD-EN]]
 * [[SunGo Macro PAD II |SunGO-Macro-PAD-II-EN]]
+* [[Guides and instructions-EN]]
 
 ### 📖 Whats New ?
 * [[v2.12.0|v2.12.0-EN]]
@@ -93,6 +94,7 @@
 * [[SunGO Narzedzia|SunGo-Tools-PL]]
 * [[SunGo Macro PAD |SunGO-Macro-PAD-PL]]
 * [[SunGo Macro PAD II |SunGO-Macro-PAD-II-PL]]
+* [[Dokumentacja-PL]]
 
 ### 📖 Co nowego
 * [[v2.12.0|v2.12.0]]
