@@ -10,7 +10,7 @@
 * [[SunGo Macro PAD |SunGO-Macro-PAD-EN]]
 * [[SunGo Macro PAD II |SunGO-Macro-PAD-II-EN]]
 
-### 📖 Tools instructions (EN)
+### 📖 Tools instructions
 
 * [[Cross-Compilation|Cross-Compilation-EN]]
 * [[Profiler (pprof)|Profiler-EN]]
@@ -100,7 +100,7 @@
 * [[SunGo Macro PAD II |SunGO-Macro-PAD-II-PL]]
 * [[Dokumentacja-PL]]
 
-### 📖 Instrukcje narzędzi (PL)
+### 📖 Instrukcje narzędzi
 
 * [[Cross Kompilacja|Cross-Compilation-PL]]
 * [[Profiler (pprof)|Profiler-PL]]
