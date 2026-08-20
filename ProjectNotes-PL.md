@@ -3,6 +3,8 @@
 SunGo zawiera plik notatek per projekt — zwykły notatnik Markdown, który leży obok Twojego kodu, na rzeczy, o których nie chcesz zapomnieć, ale też nie chcesz nimi zaśmiecać właściwych plików źródłowych.  
 Dostęp przez wpis **📝 Project Notes** w panelu SunGo Tools.
 
+<img width="727" height="328" alt="Zrzut ekranu 2026-07-26 193055" src="https://github.com/user-attachments/assets/7bd3ae5f-515c-4534-b4bf-ec8b6d3d2783" />
+
 ---
 
 ## 📋 Czym to jest
