@@ -116,8 +116,7 @@
 * [[Wprowadzenie|Home-PL]]
 * [[Instalacja i wymagania|Instalation-PL]]
 * [[Pierwsze Kroki|Started-PL]]
-* [[Cross Kompilacja|Cross-Compilation-PL]]
-* [[Profiler (pprof)|Profiler-PL]]
+
 * [[SunGO Narzedzia|SunGo-Tools-PL]]
 
 ### 🛠️ Opcjonalny Sprzęt
