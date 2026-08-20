@@ -106,6 +106,7 @@
 * [[Cross-Compilation|Cross-Compilation-PL]]
 * [[Profiler (pprof)|Profiler-PL]]
 * [[Binary Analyser|BinaryAnalizer-PL]]
+* [[Dependency Graph|Dependency-PL]]
 * [[Benchmark Runer|Benchmark-PL]]
 * [[Build Diff|BuildDiff-PL]]
 * [[Code Review|CodeReview-PL]]
