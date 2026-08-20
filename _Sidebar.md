@@ -118,6 +118,7 @@
 * [[Go Doc Viewer|DocViewer-PL]]
 * [[Go Generate Runner|GenerateRunner-PL]]
 * [[Header Generator|HeaderGen-PL]]
+* [[Code Metrics|CodeMetrics-PL]]
 * [[Project Notes|ProjectNotes-PL]]
 * [[Publish Any File to Any Repo|PublishAnyRepo-PL]]
 * [[Snippet Manager|Snippet-PL]]
