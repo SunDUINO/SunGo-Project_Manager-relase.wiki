@@ -3,6 +3,7 @@
 ---
 
 ### 📖 Documentation (EN)
+
 * [[Introduction|Home-EN]]
 * [[Installation and requirements | Instalation-EN]]
 * [[Getting Started|Started-EN]]
@@ -18,6 +19,7 @@
 
 
 ### 📖 Whats New ?
+
 * [[v2.12.1|v2.12.1-EN]]
 * [[v2.12.0|v2.12.0-EN]]
 * [[v2.11.0|v2.11.0-EN]]
@@ -91,6 +93,7 @@
 ---
 
 ### 📖 Dokumentacja (PL)
+
 * [[Wprowadzenie|Home-PL]]
 * [[Instalacja i wymagania|Instalation-PL]]
 * [[Pierwsze Kroki|Started-PL]]
@@ -99,7 +102,6 @@
 * [[SunGO Narzedzia|SunGo-Tools-PL]]
 * [[SunGo Macro PAD |SunGO-Macro-PAD-PL]]
 * [[SunGo Macro PAD II |SunGO-Macro-PAD-II-PL]]
-* [[Dokumentacja-PL]]
 
 ### 📖 Instrukcje narzędzi
 
@@ -127,6 +129,7 @@
 
 
 ### 📖 Co nowego
+
 * [[v2.12.1|v2.12.1]]
 * [[v2.12.0|v2.12.0]]
 * [[v2.11.0|v2.11.0]]
@@ -200,5 +203,6 @@
 ---
 
 ### 🛠️ Common
+
 * [[Changelog|Changelog]]
 * [[License|License]]
