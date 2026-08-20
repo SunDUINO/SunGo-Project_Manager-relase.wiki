@@ -8,6 +8,9 @@
 * [[Installation and requirements | Instalation-EN]]
 * [[Getting Started|Started-EN]]
 * [[SunGO Tools|SunGo-Tools-EN]]
+
+### 🛠️ Optional Hardware 
+
 * [[SunGo Macro PAD |SunGO-Macro-PAD-EN]]
 * [[SunGo Macro PAD II |SunGO-Macro-PAD-II-EN]]
 
@@ -116,6 +119,9 @@
 * [[Cross Kompilacja|Cross-Compilation-PL]]
 * [[Profiler (pprof)|Profiler-PL]]
 * [[SunGO Narzedzia|SunGo-Tools-PL]]
+
+### 🛠️ Opcjonalny Sprzęt
+
 * [[SunGo Macro PAD |SunGO-Macro-PAD-PL]]
 * [[SunGo Macro PAD II |SunGO-Macro-PAD-II-PL]]
 
