@@ -6,8 +6,7 @@
 
 ---
 
-
-The **SUNGO TOOLS** side panel provides a suite of specialized utilities designed to optimize, analyze, and manage your Go projects seamlessly:
+The side panel **SUNGO TOOLS** offers a suite of specialized tools designed for optimization, analysis, and convenient management of Go projects. If you are using the **SunGO MacroPAD II**, the tool icons assigned to special keys A/B/C as well as S1 and S2 are green, and the specific key assignment is displayed next to each tool. Here is the list of available tools:
 
 * 📊 **Binary Analyzer** – Analyzes compiled binaries to inspect file size, embedded structures, and executable properties.
 * 🔍 **Code Review** – Performs automated code inspection to detect potential issues, anti-patterns, and improve code quality.
@@ -23,5 +22,5 @@ The **SUNGO TOOLS** side panel provides a suite of specialized utilities designe
 * 📖 **Go Doc Viewer** – Displays interactive Go package documentation and godoc references right inside VS Code.
 * 🐙 **Project from GitHub** – Quickly clone, bootstrap, and configure Go repositories directly from GitHub.
 
-
+Detailed information on how to use them can be found in the 📖 Tool Instructions section.
 ---
