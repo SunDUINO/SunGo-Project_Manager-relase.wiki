@@ -5,6 +5,8 @@
 SunGo zawiera wbudowany panel porównywania buildów: za każdym razem, gdy budujesz projekt, zapisywana jest migawka Twojej binarki, dzięki czemu możesz porównać dowolne dwa buildy obok siebie i zobaczyć dokładnie, co się zmieniło.  
 Dostęp przez wpis **📊 Build Diff** w panelu SunGo Tools.
 
+<img width="1273" height="719" alt="Zrzut ekranu 2026-07-26 192757" src="https://github.com/user-attachments/assets/4ec3c2f0-5e57-496f-aa89-7b117987bee9" />
+
 ---
 
 ## 📋 Krok 1 – Zbuduj projekt kilka razy
