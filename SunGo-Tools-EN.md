@@ -22,5 +22,6 @@ The side panel **SUNGO TOOLS** offers a suite of specialized tools designed for 
 * 📖 **Go Doc Viewer** – Displays interactive Go package documentation and godoc references right inside VS Code.
 * 🐙 **Project from GitHub** – Quickly clone, bootstrap, and configure Go repositories directly from GitHub.
 
-Detailed information on how to use them can be found in the 📖 Tool Instructions section.
 ---
+
+Detailed information on how to use them can be found in the 📖 Tool Instructions section.
