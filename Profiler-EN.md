@@ -3,6 +3,8 @@ SunGo Profiler – Setup & Usage Guide
 SunGo includes a built-in profiling panel powered by `go tool pprof`.  
 Access it via the `$(pulse)` icon next to your active project in the Tree View.
 
+<img width="1267" height="908" alt="Zrzut ekranu 2026-07-26 192948" src="https://github.com/user-attachments/assets/8cc1c473-eeb8-4b34-acf4-d600f27b02d7" />
+
 ---
 
 ## 📋 Step 1 – Instrument your code
