@@ -3,6 +3,8 @@
 SunGo includes a built-in dependencies panel that lists every module your project depends on — direct and indirect — pulled straight from Go's own module system.  
 Access it via the **📦 Dependencies** entry in the SunGo Tools panel.
 
+<img width="1285" height="862" alt="Zrzut ekranu 2026-07-26 192835" src="https://github.com/user-attachments/assets/02aa3c7f-d4e3-4616-a6ad-d2e6d106c27b" />
+
 ---
 
 ## 📋 What you're looking at
