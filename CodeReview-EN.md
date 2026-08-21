@@ -3,6 +3,8 @@
 SunGo includes a built-in static analysis panel that runs `go vet`, `staticcheck`, and `golangci-lint` against your project and shows the combined findings in one place.  
 Access it via the **🔍 Code Review** entry in the SunGo Tools panel.
 
+<img width="646" height="412" alt="Zrzut ekranu 2026-07-26 192715" src="https://github.com/user-attachments/assets/e9db633d-c6b0-48c9-bb0b-e1e503f07733" />
+
 ---
 
 ## 📋 Step 1 – Install the analysis tools (optional but recommended)
