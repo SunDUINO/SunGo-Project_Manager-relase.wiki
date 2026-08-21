@@ -3,6 +3,8 @@
 SunGo includes a built-in project scaffolder: pick a curated template (or point it at any Git repository of your own) and get a fresh, ready-to-code SunGo project — module renamed, imports remapped, no leftover Git history.  
 Access it via the **📦 Project from GitHub Template** entry in the SunGo Tools panel.
 
+<img width="1280" height="566" alt="Zrzut ekranu 2026-07-26 193412" src="https://github.com/user-attachments/assets/0f03a077-dea2-4dfd-bca9-3b66950c5423" />
+
 ---
 
 ## 📋 Step 1 – Pick a source
