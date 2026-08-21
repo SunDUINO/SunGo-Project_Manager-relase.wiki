@@ -3,6 +3,8 @@
 SunGo includes a built-in `go generate` runner: it scans your project for `//go:generate` directives, lets you run them one at a time or all together, and streams the output live.  
 Access it via the **⚡ Go Generate** entry in the SunGo Tools panel.
 
+<img width="1286" height="309" alt="Zrzut ekranu 2026-07-26 193146" src="https://github.com/user-attachments/assets/f107f073-d32c-46af-af80-44974b5463a7" />
+
 ---
 
 ## 📋 Step 1 – Add generate directives to your code
