@@ -3,6 +3,8 @@
 SunGo includes a built-in binary size analyzer that breaks down your compiled binary by symbol and tracks its size over time.  
 Access it via the **📊 Binary Analyzer** entry in the SunGo Tools panel.
 
+<img width="1275" height="984" alt="Zrzut ekranu 2026-07-26 192628" src="https://github.com/user-attachments/assets/c88d9007-4895-4eee-b1b9-2e1df058ac3e" />
+
 ---
 
 ## 📋 Step 1 – Build your project
