@@ -3,6 +3,8 @@
 SunGo includes a built-in library of ready-made Go code snippets, organized by category, plus the ability to save your own.  
 Access it via the **✂️ Snippet Manager** entry in the SunGo Tools panel.
 
+<img width="1289" height="519" alt="Zrzut ekranu 2026-07-26 193211" src="https://github.com/user-attachments/assets/8b3151bd-2b9e-4bf7-bba7-10c28d4d004a" />
+
 ---
 
 ## 🔍 Finding a snippet
@@ -35,4 +37,3 @@ Click **"+ Add Snippet"** to open the editor: give it a title, a short descripti
 **Inserted snippet has the wrong indentation** – The snippet is inserted as-is at the cursor position; if your cursor was already indented, you may end up with double indentation on subsequent lines — a quick "Format Document" (`Shift+Alt+F`) usually cleans this up.
 
 **My custom snippet disappeared** – Custom snippets are stored per-installation, not per-project. If you switched VS Code profiles or reinstalled the extension, custom snippets created under a different profile won't carry over automatically.
----
