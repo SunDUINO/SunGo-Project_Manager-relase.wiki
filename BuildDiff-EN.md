@@ -3,6 +3,8 @@
 SunGo includes a built-in build comparison panel: every time you build your project, a snapshot of your binary is recorded, so you can compare any two builds side by side and see exactly what changed.  
 Access it via the **📊 Build Diff** entry in the SunGo Tools panel.
 
+<img width="1273" height="719" alt="Zrzut ekranu 2026-07-26 192757" src="https://github.com/user-attachments/assets/4ec3c2f0-5e57-496f-aa89-7b117987bee9" />
+
 ---
 
 ## 📋 Step 1 – Build your project a few times
