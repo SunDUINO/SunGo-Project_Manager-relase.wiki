@@ -3,6 +3,8 @@
 SunGo includes a per-project notes file — a plain Markdown scratchpad that lives alongside your code, for things you don't want to forget but don't want cluttering up your actual source files either.  
 Access it via the **📝 Project Notes** entry in the SunGo Tools panel.
 
+<img width="727" height="328" alt="Zrzut ekranu 2026-07-26 193055" src="https://github.com/user-attachments/assets/7bd3ae5f-515c-4534-b4bf-ec8b6d3d2783" />
+
 ---
 
 ## 📋 What it is
