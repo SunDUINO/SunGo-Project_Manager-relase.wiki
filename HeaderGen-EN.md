@@ -3,6 +3,9 @@
 SunGo includes a built-in file header generator: pick a style, fill in your author details once, and insert a consistent comment header into any `.go` file — with a live preview as you type.  
 Access it via the **✏️ Header Generator** entry in the SunGo Tools panel.
 
+
+<img width="1284" height="900" alt="Zrzut ekranu 2026-07-26 193119" src="https://github.com/user-attachments/assets/b4c4c9d5-576a-4d32-b0f1-46bad651dd37" />
+
 ---
 
 ## 🎨 Step 1 – Pick a style
