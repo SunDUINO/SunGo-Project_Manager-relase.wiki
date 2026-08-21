@@ -3,6 +3,8 @@
 SunGo includes a built-in code metrics panel that scans your project's `.go` files and flags functions and files that are getting hard to maintain — no external linter required, everything runs locally.  
 Access it via the **📊 Code Metrics** entry in the SunGo Tools panel.
 
+<img width="1280" height="830" alt="Zrzut ekranu 2026-07-26 193010" src="https://github.com/user-attachments/assets/ec0f0504-2236-492c-a091-22ee5146abc7" />
+
 ---
 
 ## 📋 What it measures
