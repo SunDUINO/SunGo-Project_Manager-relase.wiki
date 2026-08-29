@@ -39,17 +39,18 @@
 
 ### 📖 Whats New ?
 
+* [[v2.15.2|v2.15.2-EN]]
 * [[v2.15.0|v2.15.0-EN]]
 * [[v2.14.2|v2.14.2-EN]]
+
+<details>
+<summary><i>... Show previous versions</i></summary>
+
 * [[v2.14.0|v2.14.0-EN]]
 * [[v2.13.0|v2.13.0-EN]]
 * [[v2.12.1|v2.12.1-EN]]
 * [[v2.12.0|v2.12.0-EN]]
 * [[v2.11.0|v2.11.0-EN]]
-
-<details>
-<summary><i>... Show previous versions</i></summary>
-
 * [[v2.10.6/7/8-PRE|v2.10.6/7/8-PRE-EN]]
 * [[v2.10.5|v2.10.5-EN]]
 * [[v2.10.4|v2.10.4-EN]]
@@ -152,17 +153,18 @@
 
 ### 📖 Co nowego
 
+* [[v2.15.2|v2.15.2]]
 * [[v2.15.0|v2.15.0]]
 * [[v2.14.2|v2.14.2]]
+
+<details>
+<summary><i>... Pokaż starsze wersje</i></summary>
+
 * [[v2.14.0|v2.14.0]]
 * [[v2.13.0|v2.13.0]]
 * [[v2.12.1|v2.12.1]]
 * [[v2.12.0|v2.12.0]]
 * [[v2.11.0|v2.11.0]]
-
-<details>
-<summary><i>... Pokaż starsze wersje</i></summary>
-
 * [[v2.10.6/7/8-PRE|v2.10.6/7/8-PRE]]
 * [[v2.10.5|v2.10.5]]
 * [[v2.10.4|v2.10.4]]
