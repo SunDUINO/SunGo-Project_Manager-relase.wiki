@@ -63,9 +63,6 @@ The index is rebuilt automatically every time you **save** a `.go` file. If you'
 //This code demonstrates how the Interface Navigator tool works. It includes examples of 
 //types and their respective implementations. 
 
-//PL
-//Ten kod pozwala zobrazować działanie narzędzia Interface Navigator. 
-//Zawiera praktyczne przykłady typów oraz odpowiadających im implementacji.
 
 package main
 
