@@ -36,7 +36,7 @@
 * [[Publish Any File to Any Repo|PublishAnyRepo-EN]]
 * [[Snippet Manager|Snippet-EN]]
 * [[Struct Field Alignment-EN]]
-* [[Interface Navigator|InterfaceNavigator-EN]]
+* [[Interface Navigator-EN]]
 * [[Unchecked Error Scaner-EN]]
 
 
