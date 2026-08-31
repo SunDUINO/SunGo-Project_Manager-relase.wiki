@@ -35,6 +35,9 @@
 * [[Project Notes|ProjectNotes-EN]]
 * [[Publish Any File to Any Repo|PublishAnyRepo-EN]]
 * [[Snippet Manager|Snippet-EN]]
+* [[Struct Field Alignment-EN]]
+* [[Interface Navigator-EN]]
+* [[Unchecked Error Scaner-EN]]
 
 
 ### 📖 Whats New ?
@@ -150,6 +153,9 @@
 * [[Project Notes|ProjectNotes-PL]]
 * [[Publish Any File to Any Repo|PublishAnyRepo-PL]]
 * [[Snippet Manager|Snippet-PL]]
+* [[Struct Field Alignment-PL]]
+* [[Interface Navigator-PL]]
+* [[Unchecked Error Scaner-PL]]
 
 
 ### 📖 Co nowego
