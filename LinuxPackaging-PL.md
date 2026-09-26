@@ -62,3 +62,16 @@ Każda zbudowana paczka trafia do tego samego folderu **`bin/`**, którego używ
 
 ```json
 "sungo.package.linuxDefaultFormats": ["deb", "rpm"]
+```
+
+---
+
+## ⚠️ Częste problemy
+
+**"Some formats failed" po zbudowaniu** – Otwórz powiadomienie po szczegóły; każdy format zawodzi niezależnie, więc problem z `.rpm` nie zatrzyma udanego zbudowania `.deb` czy AppImage.
+
+**Narzędzie niewykryte mimo że właśnie je zainstalowałem** – Upewnij się, że lokalizacja instalacji faktycznie jest na `PATH` Twojego shella, i że otworzyłeś *nowy* terminal VS Code (albo przeładowałeś okno) po instalacji — już otwarty terminal nie złapie zmiany `PATH` zrobionej poza nim.
+
+**Build AppImage kończy się błędem związanym z FUSE** – Niektóre minimalne/skonteneryzowane środowiska Linux nie mają dostępnego FUSE, którego `appimagetool` może potrzebować w runtime. Sprawdź dokumentację swojej dystrybucji jak włączyć FUSE, albo uruchom w środowisku desktopowym, gdzie zwykle jest już obecne.
+
+**Package for Linux nie pojawia się w panelu Tools** – To narzędzie jest celowo ukryte poza natywnymi buildami Linux. Jeśli jesteś na Linuksie i nadal go nie widzisz, upewnij się, że nie cross-kompilujesz (sprawdź ustawienie `sungo.build.targetOS`).
