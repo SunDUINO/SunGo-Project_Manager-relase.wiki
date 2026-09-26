@@ -4,6 +4,466 @@
 [PL] Wszystkie istotne zmiany w rozszerzeniu "SunGo Project Manager" są dokumentowane w tym pliku.
 
 ---
+- TEST AGENTA
+---
+
+## [2.18.0] - 2026-09-24
+
+### Added & Improved / Dodano i Usprawniono -- Assignable ENC0 & Encoder Function Pairs / Przypisywalny ENC0 i Pary Funkcji Enkoderów
+
+- **[EN]** Added a **Mouse scroll / Assign** mode switch for the left encoder (ENC0) on **MacroPAD II**. Mouse scroll (default) keeps the hardware scroll wheel that works in every application; Assign lets ENC0 trigger a configurable function, just like ENC1. Requires firmware `6.8.0` or newer — on older firmware the switch is disabled and ENC0 remains a scroll wheel.
+- **[PL]** Dodano przełącznik trybu **Rolka myszy / Przypisz** dla lewego enkodera (ENC0) w **MacroPAD II**. Rolka myszy (domyślnie) zachowuje sprzętowe przewijanie działające w każdej aplikacji; Przypisz pozwala ENC0 wywoływać konfigurowalną funkcję, tak jak ENC1. Wymaga firmware `6.8.0` lub nowszego — na starszym firmware przełącznik jest nieaktywny, a ENC0 pozostaje rolką.
+
+- **[EN]** Replaced separate CW / CCW action lists with a single **function pair** per encoder (Zoom, Scroll view, Cursor, Page, Function, Indent, Redo/undo, Error), with a hint showing what each direction does and a **⇄ Reverse direction** option that swaps CW and CCW. Existing encoder settings are migrated automatically.
+- **[PL]** Zastąpiono osobne listy akcji CW / CCW jedną **parą funkcji** na enkoder (Powiększanie, Przewijanie widoku, Kursor, Strona, Funkcja, Wcięcie, Ponów/cofnij, Błąd), z podpowiedzią pokazującą działanie każdego kierunku i opcją **⇄ Odwróć kierunek**, która zamienia CW z CCW. Dotychczasowe ustawienia enkoderów są przenoszone automatycznie.
+
+- **[EN]** A function pair assigned to one encoder is now hidden from the other encoder's list, preventing duplicate assignments (the same rule already used for keys A / B / C). ENC0 only reserves its pair while in Assign mode; if ENC1 took that pair in the meantime, ENC0 is switched to the first free pair and the user is notified.
+- **[PL]** Para funkcji przypisana do jednego enkodera jest teraz ukryta na liście drugiego, co zapobiega zdublowanym przypisaniom (ta sama zasada, która obowiązuje już dla klawiszy A / B / C). ENC0 rezerwuje swoją parę tylko w trybie Przypisz; jeśli ENC1 zajął ją w międzyczasie, ENC0 dostaje pierwszą wolną parę, a użytkownik otrzymuje komunikat.
+
+- **[EN]** Added the **Scroll view** action — scrolls the editor like a mouse wheel (3 lines per click) without moving the cursor. It is the default for ENC0 in Assign mode.
+- **[PL]** Dodano akcję **Przewijanie widoku** — przewija edytor jak rolka myszy (3 linie na klik) bez przesuwania kursora. Jest domyślną funkcją ENC0 w trybie Przypisz.
+
+- **[EN]** ENC0 now falls back to scroll-wheel mode on every USB reconnection and when VS Code closes; the extension restores the saved mode automatically on the next connection.
+- **[PL]** ENC0 wraca teraz do trybu rolki przy każdym ponownym podłączeniu USB i po zamknięciu VS Code; wtyczka automatycznie przywraca zapisany tryb przy następnym połączeniu.
+
+### Changed / Zmieniono
+
+- **[EN]** Renamed the `Scroll Up / Down (line)` encoder actions to `Cursor Up / Down (line)` to reflect that they move the cursor, not the view.
+- **[PL]** Zmieniono nazwy akcji enkodera `Przewiń w górę / w dół` na `Kursor w górę / w dół (linia)`, zgodnie z tym, że przesuwają kursor, a nie widok.
+
+### Firmware 6.8.0 (MacroPAD II)
+
+- **[EN]** New RAW HID command `Mode` (`0` = mouse scroll, `1` = assign) switching ENC0 between the mouse wheel (Report ID 3) and encoder events on Report ID 4 (`source = 4`). The mode is kept in RAM only and reset to mouse scroll on every USB mount.
+- **[PL]** Nowa komenda RAW HID `Mode` (`0` = rolka myszy, `1` = przypisz) przełączająca ENC0 między rolką myszy (Report ID 3) a zdarzeniami enkodera na Report ID 4 (`source = 4`). Tryb jest trzymany wyłącznie w RAM i resetowany do rolki przy każdym podłączeniu USB.
+
+---
+
+## [2.17.0] - 2026-09-22
+
+### Added, Improved & Fixed / Dodano, Usprawniono i Poprawiono -- MacroPAD II Status Icons & Communication Reliability / Ikony Statusu na MacroPAD II i Niezawodność Komunikacji
+
+- **[EN]** Added LCD icon display on **MacroPAD II** for status bar actions (New Project, Home, Go Fmt, Import All, Go RUN, Go Build, Sign, Test) triggered from VS Code — the pad's screen now shows the matching icon regardless of whether the action was started from the physical key or from the editor, just like a physical key press already did.
+- **[PL]** Dodano wyświetlanie ikony na LCD **MacroPAD II** dla akcji z belki statusu (New Project, Home, Go Fmt, Import All, Go RUN, Go Build, Sign, Test) wywołanych z poziomu VS Code — ekran pada pokazuje teraz właściwą ikonę niezależnie od tego, czy akcja została uruchomiona fizycznym klawiszem, czy z edytora, dokładnie tak jak dotąd robił to sam klawisz.
+
+- **[EN]** Improved communication reliability between MacroPAD II and the extension: added protection against duplicate/overlapping trigger events from a single physical key press, and fixed a related issue where the Go RUN / Test status bar item could get stuck showing "in progress" text after such an overlap instead of returning to normal.
+- **[PL]** Usprawniono niezawodność komunikacji między MacroPAD II a wtyczką: dodano zabezpieczenie przed zdublowanymi/nakładającymi się zdarzeniami wywołanymi jednym fizycznym naciśnięciem klawisza oraz naprawiono powiązany błąd, przez który ikona Go RUN / Test na pasku statusu mogła zostać zablokowana na napisie "w trakcie" zamiast wrócić do normalnego stanu.
+
+- **[EN]** Fixed a missing translation key that caused the Sign status bar label to always display in Polish ("PODPISYWANIE...") regardless of the active editor language.
+- **[PL]** Naprawiono brakujący klucz tłumaczenia, przez który etykieta Sign na pasku statusu zawsze wyświetlała się po polsku ("PODPISYWANIE...") niezależnie od aktywnego języka edytora.
+
+---
+
+## [2.16.10] - 2026-09-13
+
+### Fixed / Poprawiono -- Snippet Manager: Custom Snippets Not Persisted / Menedżer Snippetów: Własne Snippety Nie Zapisywały Się
+
+- **[EN]** Fixed a bug where custom snippets created in the Snippet Manager appeared to save successfully but silently vanished after restarting VS Code. The root cause was a missing `SnippetManager.init(context)` call during extension activation — without it, the manager never linked to the extension context, so every save to disk was silently skipped even though the "snippet saved!" confirmation was shown.
+- **[PL]** Naprawiono błąd, przez który własne snippety utworzone w Menedżerze Snippetów wyglądały na poprawnie zapisane, ale po restarcie VS Code znikały bez śladu. Przyczyną było brakujące wywołanie `SnippetManager.init(context)` podczas aktywacji rozszerzenia — bez niego menedżer nigdy nie łączył się z kontekstem rozszerzenia, więc każdy zapis na dysk był po cichu pomijany, mimo że pojawiał się komunikat "snippet saved!".
+
+---
+
+## [2.16.9] - 2026-09-11
+
+### Hardware Integration / Integracja Sprzętowa -- Firmware Update Visibility / Widoczność Aktualizacji Firmware
+
+- **[EN]** Firmware update availability for **Macropad II** is no longer buried in the settings panel — a dedicated status bar icon now appears automatically as soon as a newer firmware version is detected, letting users jump straight into the update flow with a single click.
+- **[PL]** Informacja o dostępnej aktualizacji firmware dla **Macropad II** nie jest już ukryta wyłącznie w panelu ustawień — na pasku statusu automatycznie pojawia się teraz dedykowana ikonka, gdy tylko wykryta zostanie nowsza wersja firmware, co pozwala jednym kliknięciem przejść do procesu aktualizacji.
+
+- **[EN]** Added a one-time system notification triggered right after the pad is detected, informing the user about the available firmware version and offering a direct shortcut to open the update settings.
+- **[PL]** Dodano jednorazowe powiadomienie systemowe wyświetlane zaraz po wykryciu pada, informujące o dostępnej wersji firmware wraz z bezpośrednim skrótem do otwarcia ustawień aktualizacji.
+
+- **[EN]** The update check now runs automatically on each fresh pad connection (previously required manually opening settings and clicking "Check"), while still avoiding redundant network calls or repeated notifications for the same firmware version.
+- **[PL]** Sprawdzanie dostępności aktualizacji uruchamia się teraz automatycznie przy każdym nowym podłączeniu pada (wcześniej wymagało ręcznego otwarcia ustawień i kliknięcia "Sprawdź"), jednocześnie unikając zbędnych zapytań sieciowych i powtarzających się powiadomień dla tej samej wersji firmware.
+
+---
+
+
+## [2.16.8] - 2026-09-08
+
+### UI, Hardware Integration & Architecture / Interfejs, Integracja Sprzętowa i Architektura -- Interface Tuning, HID Protocol & Agent Readiness / Optymalizacja UI, Protokół HID i Przygotowanie Agenta
+
+- **[EN]** Optimized Web UI rendering and DOM update logic, resulting in smoother animations, lower input latency, and significantly improved interface responsiveness during heavy data processing.
+- **[PL]** Zoptymalizowano renderowanie interfejsu Web UI oraz logikę aktualizacji DOM, co zapewniło płynniejsze animacje, niższe opóźnienia reakcji i znaczną poprawę wydajności interfejsu podczas przetwarzania dużych zbiorów danych.
+
+- **[EN]** Enhanced raw HID communication protocols with **Macropad II**, fixing packet dropping issues, improving USB buffer handling, and ensuring ultra-reliable low-latency bidirectional data sync.
+- **[PL]** Udoskonalono protokół komunikacji HID raw z urządzeniem **Macropad II**, eliminując gubienie pakietów, usprawniając obsługę bufora USB oraz zapewniając niezawodną dwukierunkową synchronizację danych o niskich opóźnieniach.
+
+- **[EN]** Added dedicated extension slots and dynamic event hooks for upcoming **Macropad II** hardware modules, enabling flexible keybinding remapping and custom macro action triggers.
+- **[PL]** Wprowadzono dedykowane sloty rozszerzeń i dynamiczne uchwyty zdarzeń (hooks) dla nowych funkcji **Macropad II**, umożliwiając elastyczne mapowanie klawiszy oraz wyzwalanie własnych akcji makro.
+
+- **[EN]** Prepared core integration architecture and telemetry channels for the upcoming **Gophersun** AI agent engine, establishing secure IPC bridges and context-sharing protocols.
+- **[PL]** Przygotowano architekturę integracyjną oraz kanały telemetrii pod nadchodzące podłączenie agenta AI **Gophersun**, ustanawiając bezpieczne mostki IPC i protokoły wymiany kontekstu.
+
+- **[EN]** Updated internal device state manager to gracefully handle hot-plug events and automatic recovery upon hardware disconnection.
+- **[PL]** Zaktualizowano wewnętrzny menedżer stanu urządzeń pod kątem bezpiecznej obsługi zdarzeń hot-plug oraz automatycznego przywracania połączenia po odłączeniu sprzętu.
+
+---
+
+## [2.16.6] - 2026-09-02
+
+### Performance, Refactoring & Docs / Wydajność, Refaktoryzacja i Dokumentacja -- Analysis Engine & Cleanups / Silnik Analizy i Porządki
+
+- **[EN]** Optimized AST traversal and memory allocation in both **Struct Field Alignment Optimizer** and **Unchecked Error Scanner**, delivering up to 3x faster analysis speed on large Go projects and reducing CPU usage during background re-indexes.
+- **[PL]** Zoptymalizowano przechodzenie po drzewie AST oraz alokację pamięci w **Optymalizatorze Wyrównania Pól Struktur** i **Skanerze Niesprawdzonych Błędów**, co zapewnia do 3x szybszą analizę dużych projektów Go oraz zmniejsza obciążenie procesora podczas indeksowania w tle.
+
+- **[EN]** Refactored core analyzer modules (`analyzer`, `utilsFunction.`) to decouple syntax tree parsing from workspace state management, resulting in improved code maintainability and reduced memory footprint.
+- **[PL]** Przeprowadzono refaktoryzację głównych modułów analizatora (`analyzer`, `utilsFunction`), odseparowując parsowanie drzewa składniowego od zarządzania stanem przestrzeni roboczej, co poprawiło czytelność kodu i zmniejszyło zużycie pamięci RAM.
+
+- **[EN]** Restructured internal project documentation and cleaned up `CHANGELOG.md` and `README.md` history, ensuring consistent formatting and up-to-date API references across all SunGo Tools modules.
+- **[PL]** Uporządkowano wewnętrzną dokumentację projektu oraz zweryfikowano historię `CHANGELOG.md` oraz `README.md`, zapewniając spójne formatowanie oraz aktualne odnośniki API dla wszystkich modułów SunGo Tools.
+
+---
+
+## [2.16.4] - 2026-09-01
+
+### Fixed & Refactored / Poprawiono i Zrefaktoryzowano -- Linux Path Sensitivity & State Cleanups / Wielkość Liter w Ścieżkach Linux i Refaktoring Stanu
+
+- **[EN]** Fixed case-sensitivity handling in file system path resolution on Linux systems, preventing state tracking mismatches caused by case mismatches in directory paths.
+- **[PL]** Naprawiono obsługę wielkości liter (case-sensitivity) przy rozwiązywaniu ścieżek w systemie plików Linux, co eliminuje rozbieżności w śledzeniu stanu aplikacji wynikające z różnic w zapisie małych i wielkich liter.
+
+- **[EN]** Refactored the core configuration reader and version comparison modules to isolate OS-dependent path normalization, resulting in cleaner code separation and faster startup verification.
+- **[PL]** Zrefaktoryzowano moduły odczytu konfiguracji oraz porównywania wersji, izolując logikę normalizacji ścieżek zależną od systemu operacyjnego, co zapewnia lepszą separację kodu i szybszą weryfikację przy uruchomieniu.
+---
+
+## [2.16.3] - 2026-09-01
+
+### Fixed / Poprawiono -- What's New Panel & Version Tracking / Panel WhatsNew i Śledzenie Wersji
+
+- **[EN]** Fixed an issue on Linux systems where the `What's New` panel failed to open or incorrectly evaluated the last launch version due to OS-specific path normalization issues in the global state store.
+- **[PL]** Naprawiono błąd w systemach Linux, gdzie panel `What's New` nie otwierał się lub błędnie interpretował numer ostatnio uruchomionej wersji z powodu problemów z normalizacją ścieżek w pamięci stanu globalnego (global state store).
+
+- **[EN]** Improved version persistence logic: the release notes panel now accurately displays **only once per version update** upon the first launch after an upgrade, preventing duplicate popups across multiple workspace sessions.
+- **[PL]** Udoskonalono logikę retencji wersji: panel ze zmianami wyświetla się teraz precyzyjnie **tylko raz dla danej wersji** przy pierwszym uruchomieniu po aktualizacji, zapobiegając powtarzającym się powiadomieniom w kolejnych sesjach roboczych.
+
+- **[EN]** Added seamless fallback to semver parsing, ensuring smooth handling of development and pre-release version tags on Linux environments.
+- **[PL]** Dodano bezpieczne przewidywanie (fallback) dla parsera semver, co zapewnia poprawne przetwarzanie tagów wersji deweloperskich i pre-release w środowiskach Linux.
+
+
+
+---
+
+## [2.16.0] - 2026-08-30
+
+### Added / Dodano -- Three New Go Code-Analysis Tools / Trzy Nowe Narzędzia Analizy Kodu Go
+
+- **[EN]** Added the **Struct Field Alignment Optimizer**, next to Code Metrics in the SunGo Tools panel. It scans every struct in your project, calculates real memory padding based on your target architecture (`sungo.build.targetArch`), and shows exactly how many bytes are wasted by field order — e.g. "24 → 16 bytes". A one-click **Fix** button reorders the fields automatically and reformats the file.
+- **[PL]** Dodano **Optymalizator Wyrównania Pól Struktur**, obok Code Metrics w panelu SunGo Tools. Skanuje każdy struct w projekcie, liczy realny padding pamięci na podstawie docelowej architektury (`sungo.build.targetArch`) i pokazuje dokładnie ile bajtów marnuje kolejność pól — np. "24 → 16 bajtów". Przycisk **Fix** jednym kliknięciem przestawia pola i formatuje plik.
+- **[EN]** Added the **Unchecked Error Scanner**. Detects `err` values that get silently overwritten or fall out of scope without ever being checked, as well as calls to locally-defined functions returning `error` whose result is completely discarded. Results list with one click jumping straight to the offending line.
+- **[PL]** Dodano **Skaner Niesprawdzonych Błędów**. Wykrywa wartości `err`, które zostają po cichu nadpisane albo nigdy nie są sprawdzone, a także wywołania lokalnie zdefiniowanych funkcji zwracających `error`, których wynik jest całkowicie odrzucany. Lista wyników z jednym kliknięciem przenoszącym do właściwej linii.
+- **[EN]** Added the **Interface Satisfaction Navigator** — inline CodeLens above every `interface` and named type declaration showing "N implementations" / "implements N interfaces". Click to jump straight to the matching type or interface. Runs automatically for all open Go files; use the new "Interface Navigator" entry in SunGo Tools to force a manual re-index after large refactors.
+- **[PL]** Dodano **Nawigator Zgodności Interfejsów** — CodeLens nad każdą deklaracją `interface` i nazwanego typu, pokazujący "N implementacji" / "implementuje N interfejsów". Kliknięcie przenosi bezpośrednio do pasującego typu lub interfejsu. Działa automatycznie dla wszystkich otwartych plików Go; nowy wpis "Interface Navigator" w SunGo Tools pozwala ręcznie wymusić ponowne zindeksowanie po większym refaktoringu.
+
+---
+
+## [2.16.4] - 2026-09-01
+
+### Fixed & Refactored / Poprawiono i Zrefaktoryzowano -- Linux Path Sensitivity & State Cleanups / Wielkość Liter w Ścieżkach Linux i Refaktoring Stanu
+
+- **[EN]** Fixed case-sensitivity handling in file system path resolution on Linux systems, preventing state tracking mismatches caused by case mismatches in directory paths.
+- **[PL]** Naprawiono obsługę wielkości liter (case-sensitivity) przy rozwiązywaniu ścieżek w systemie plików Linux, co eliminuje rozbieżności w śledzeniu stanu aplikacji wynikające z różnic w zapisie małych i wielkich liter.
+
+- **[EN]** Refactored the core configuration reader and version comparison modules to isolate OS-dependent path normalization, resulting in cleaner code separation and faster startup verification.
+- **[PL]** Zrefaktoryzowano moduły odczytu konfiguracji oraz porównywania wersji, izolując logikę normalizacji ścieżek zależną od systemu operacyjnego, co zapewnia lepszą separację kodu i szybszą weryfikację przy uruchomieniu.
+
+
+---
+
+## [2.15.4] - 2026-08-30
+
+### Added / Dodano -- Preset & Custom Project Icon Selection / Wybór Domyślnych i Własnych Ikon Projektu
+
+- **[EN]** Enhanced the **New Project Creator** panel with an interactive **Icon Selector**. You can now choose from 8 built-in default PNG presets or upload and manage up to 8 custom PNG icons.
+- **[PL]** Rozszerzono panel **Kreatora Nowego Projektu** o interaktywny **Wybór Ikon**. Użytkownik może teraz wybierać spośród 8 wbudowanych ikon domyślnych w formacie PNG lub przesłać i zapisać do 8 własnych ikon PNG.
+- **[EN]** Enforced strict image format validation — icons must be in PNG format with a maximum resolution of 512x512 pixels to guarantee seamless integration with Windows (`.ico` compilation) and Linux packaging (AppImage/desktop shortcuts).
+- **[PL]** Wprowadzono rygorystyczną walidację formatu obrazu — wymagane są pliki PNG o maksymalnym rozmiarze 512x512 pikseli, co zapewnia pełną kompatybilność przy automatycznej kompilacji ikon dla Windows (`.ico`) i pakietów Linux (AppImage / skróty `.desktop`).
+
+
+## [2.15.2] - 2026-08-29
+
+### Changed / Zmieniono -- New Extension Icon / Nowa Ikona Rozszerzenia
+
+- **[EN]** Updated the extension's icon to a refreshed design of the SunGo mascot, giving the Marketplace listing and VS Code Extensions panel a cleaner, more distinctive identity.
+- **[PL]** Zaktualizowano ikonę rozszerzenia, wprowadzając odświeżony wygląd maskotki SunGo, co nadaje wpisowi w Marketplace oraz panelowi rozszerzeń VS Code czystszą i bardziej rozpoznawalną tożsamość.
+
+### Performance / Wydajność -- Startup & Dashboard Optimizations / Optymalizacje Startu i Dashboardu
+
+- **[EN]** Reduced extension activation time by deferring initialization of non-critical panels until they're first opened, instead of loading everything eagerly at startup.
+- **[PL]** Skrócono czas aktywacji rozszerzenia dzięki opóźnionej inicjalizacji paneli niekrytycznych do momentu ich pierwszego otwarcia, zamiast ładowania wszystkiego z góry przy starcie.
+- **[EN]** Reworked internal caching for project metadata reads, cutting redundant filesystem lookups during repeated Dashboard refreshes.
+- **[PL]** Przebudowano wewnętrzne cache'owanie odczytów metadanych projektu, ograniczając zbędne odpytywanie systemu plików przy kolejnych odświeżeniach Dashboardu.
+- **[EN]** Trimmed the size of the bundled extension package by removing unused build assets, resulting in a faster install and update.
+- **[PL]** Zmniejszono rozmiar spakowanego rozszerzenia poprzez usunięcie nieużywanych zasobów build, co przekłada się na szybszą instalację i aktualizację.
+
+---
+
+## [2.15.0] - 2026-08-23
+
+### Added / Dodano -- Windows .exe Icon & Custom Project Icon Picker / Ikona Windows .exe i Wybór Ikony Projektu
+
+- **[EN]** Compiled `.exe` files now embed a real Windows icon automatically — no manual steps required. SunGo converts your project's PNG icon to `.ico` and generates the necessary resource file (via `goversioninfo`) right before `go build` runs, so it's always in sync with your current icon.
+- **[PL]** Skompilowane pliki `.exe` osadzają teraz automatycznie prawdziwą ikonę Windows — bez żadnych ręcznych kroków. SunGo konwertuje PNG projektu na `.ico` i generuje potrzebny plik zasobów (przez `goversioninfo`) tuż przed uruchomieniem `go build`, więc zawsze jest zsynchronizowana z aktualną ikoną.
+- **[EN]** The generated resource file is cached and only rebuilt when the icon or project metadata (name, version, description) actually changes — everyday iterative builds pay no extra cost. The cache lives in `.vscode/`, out of the way of your project files.
+- **[PL]** Wygenerowany plik zasobów jest cache'owany i przebudowywany tylko wtedy, gdy ikona albo metadane projektu (nazwa, wersja, opis) faktycznie się zmienią — codzienne, iteracyjne buildy nie płacą żadnej dodatkowej ceny. Cache trzymany jest w `.vscode/`, z dala od plików projektu.
+- **[EN]** If `goversioninfo` isn't installed, SunGo shows a one-time dialog with the exact install command (using your existing Go toolchain) — the build still completes normally, just without an icon, until you install it.
+- **[PL]** Jeśli `goversioninfo` nie jest zainstalowany, SunGo pokazuje jednorazowy dialog z dokładną komendą instalacji (przy użyciu istniejącego toolchainu Go) — build i tak kończy się normalnie, tylko bez ikony, dopóki go nie zainstalujesz.
+- **[EN]** The **New Project Creator** now has a **Project Icon (PNG)** picker — choose your own icon file, or leave it empty to use SunGo's default. Either way, the icon is copied into `media/icon.png` and works automatically for both Linux Packaging (AppImage) and the new Windows `.exe` icon — one picture, both platforms.
+- **[PL]** **Kreator Nowego Projektu** ma teraz wybór **Ikony Projektu (PNG)** — wybierz własny plik ikony albo zostaw puste, żeby użyć domyślnej ikony SunGo. Tak czy inaczej, ikona kopiowana jest do `media/icon.png` i działa automatycznie zarówno dla Linux Packaging (AppImage), jak i nowej ikony `.exe` na Windows — jeden obrazek, obie platformy.
+
+---
+
+## [2.14.2] - 2026-08-23
+
+### Fixed / Naprawiono -- AppImage Icon / Ikona AppImage
+
+- **[EN]** AppImage packages no longer default to SunGo's own icon. SunGo now looks for an icon inside the project first — `icon.png`, `media/icon.png`, `assets/icon.png`, or `.sungo/icon.png` — and uses the first one it finds. A new setting, **SunGo – Linux Packaging › Icon Path** (`sungo.package.iconPath`), lets you point to a custom icon location instead. SunGo's own icon is now used only as a last-resort fallback when no project icon is found.
+- **[PL]** Paczki AppImage nie używają już domyślnie ikony samego SunGo. SunGo szuka teraz ikony najpierw w projekcie — `icon.png`, `media/icon.png`, `assets/icon.png` lub `.sungo/icon.png` — i używa pierwszej znalezionej. Nowe ustawienie **SunGo – Linux Packaging › Icon Path** (`sungo.package.iconPath`) pozwala wskazać inną, własną lokalizację ikony. Ikona samego SunGo jest teraz używana wyłącznie jako ostateczność, gdy w projekcie nie znaleziono żadnej ikony.
+
+---
+
+## [2.14.0] - 2026-08-23
+
+### Added / Dodano -- Linux Packaging: .deb / .rpm / AppImage / Pakowanie Linux: .deb / .rpm / AppImage
+
+- **[EN]** Added a new **Package for Linux** tool, available only when building natively on a Linux host (not when cross-compiling a Linux target from Windows). After a successful build, pick any combination of `.deb`, `.rpm`, and AppImage from a checkbox picker, and SunGo builds them all in one pass.
+- **[PL]** Dodano nowe narzędzie **Package for Linux**, dostępne tylko przy buildzie natywnym na hoście Linux (nie przy cross-compile targetu Linux z poziomu Windows). Po udanym buildzie wybierz dowolną kombinację `.deb`, `.rpm` i AppImage z listy checkboxów, a SunGo zbuduje wszystkie zaznaczone formaty za jednym razem.
+- **[EN]** `.deb` and `.rpm` packages are built via `nfpm`; AppImages via `appimagetool`. Package metadata (name, version, maintainer, description) is generated automatically from `go.mod` and `package.json` — nothing to configure by hand.
+- **[PL]** Paczki `.deb` i `.rpm` budowane są przez `nfpm`; AppImage przez `appimagetool`. Metadane paczki (nazwa, wersja, maintainer, opis) generowane są automatycznie z `go.mod` i `package.json` — nic nie trzeba konfigurować ręcznie.
+- **[EN]** A new setting, **SunGo – Linux Packaging › Default Formats**, lets you pre-select which formats are checked by default when the picker opens.
+- **[PL]** Nowe ustawienie **SunGo – Linux Packaging › Default Formats** pozwala ustawić, które formaty są domyślnie zaznaczone przy otwarciu listy wyboru.
+- **[EN]** All built packages land in the same `bin/` folder used by regular builds — no separate output location to hunt for.
+- **[PL]** Wszystkie zbudowane paczki lądują w tym samym folderze `bin/`, którego używają zwykłe buildy — bez osobnej lokalizacji do szukania.
+- **[EN]** The Dashboard's Installed Tools panel now shows a **Linux Packaging** section (`nfpm` / `appimagetool` detection status), visible only on Linux.
+- **[PL]** Panel Installed Tools w Dashboardzie pokazuje teraz sekcję **Linux Packaging** (status wykrycia `nfpm` / `appimagetool`), widoczną tylko na Linuksie.
+
+---
+
+
+## [2.13.0] - 2026-08-21
+
+### Added / Dodano -- Splash Screen / Ekran Powitalny
+
+- **[EN]** Added a splash screen shown automatically after installing or updating the extension, displaying the SunGo Project Manager banner, the current version number, and a short tagline. A new setting, **SunGo – Splash Screen › Show On Every Startup**, lets you switch it to appear on every VS Code startup instead of only once per install/update.
+- **[PL]** Dodano ekran powitalny wyświetlany automatycznie po instalacji lub aktualizacji rozszerzenia, prezentujący baner SunGo Project Manager, aktualny numer wersji oraz krótkie hasło. Nowe ustawienie **SunGo – Splash Screen › Show On Every Startup** pozwala przełączyć go na wyświetlanie przy każdym uruchomieniu VS Code zamiast tylko raz po instalacji/aktualizacji.
+
+### Changed / Zmieniono -- Gopher Assistant Redesign / Przeprojektowanie Asystenta Gopher
+
+- **[EN]** Redesigned the Gopher Assistant character to match the official Go gopher mascot: a teal, capsule-shaped body, small side ears, and a cream snout with visible front teeth, replacing the previous mouse-like look.
+- **[PL]** Przeprojektowano postać Asystenta Gopher, dopasowując ją do oficjalnej maskotki Go: turkusowe, kapsułowe ciało, małe boczne uszy oraz kremowy pyszczek z widocznymi przednimi zębami, w miejsce poprzedniego, bardziej mysiego wyglądu.
+- **[EN]** The idle animation now blinks and rolls its eyes in a small circular motion instead of staying static.
+- **[PL]** Animacja stanu bezczynności teraz mruga i "przewraca" oczami po małym okręgu zamiast pozostawać statyczna.
+- **[EN]** The error state now shows the gopher's eyes turning red and pulsing, along with a small animated flame above its head, instead of just the previous static red tint.
+- **[PL]** Stan błędu pokazuje teraz pulsujące, czerwone oczy gophera oraz mały animowany płomień nad głową, zamiast samego wcześniejszego statycznego czerwonego poblasku.
+- **[EN]** The build/compile state now fills the gopher's body with a falling stream of binary digits (0s and 1s) in the extension's brand color, alongside the existing spinning gear.
+- **[PL]** Stan buildu/kompilacji wypełnia teraz ciało gophera opadającym strumieniem cyfr binarnych (0 i 1) w kolorze marki rozszerzenia, uzupełniając dotychczasowe obracające się koło zębate.
+
+### Removed / Usunięto -- Dead "Release Assistant" Entry / Martwy wpis "Release Assistant"
+
+- **[EN]** Removed an orphaned "Release Assistant" item from the SunGo Tools panel that pointed to a command which was never implemented.
+- **[PL]** Usunięto osierocony wpis "Release Assistant" z panelu SunGo Tools, wskazujący na nigdy niezaimplementowaną komendę.
+
+---
+
+
+## [2.12.1] - 2026-08-20
+
+### Added / Dodano -- SunGO Tools Documentation / Dokumentacja SunGO Tools
+
+- **[EN]** Added comprehensive instructions and usage guides for the **SunGO Tools** suite directly within the documentation.
+- **[PL]** Dodano szczegółowe instrukcje oraz przewodniki użytkowania dla zestawu narzędzi **SunGO Tools** bezpośrednio w dokumentacji.
+
+### Changed / Zmieniono -- UI Refinements & Performance Improvements / Drobne poprawki interfejsu i optymalizacja wydajności
+
+- **[EN]** Applied cosmetic and visual refinements to the user interface to ensure a more consistent look and improved overall user experience.
+- **[PL]** Wprowadzono poprawki wizualne i kosmetyczne w interfejsie użytkownika, zapewniając większą spójność wyglądu oraz wyższy komfort użytkowania.
+- **[EN]** Implemented key performance optimizations and code enhancements, resulting in a faster, smoother, and more responsive extension interface.
+- **[PL]** Przeprowadzono optymalizacje wydajnościowe oraz usprawnienia kodu, co przekłada się na szybsze, płynniejsze i bardziej responsywne działanie interfejsu rozszerzenia.
+
+---
+
+
+## [2.12.0] - 2026-08-13
+
+### Added / Dodano -- Fuzz Testing / Testowanie Fuzz
+
+- **[EN]** Added a **Fuzz Testing** panel powered by Go's native fuzzer (`go test -fuzz`): pick any `FuzzXxx` function found in your project, choose how long to run it for, and start a single, time-bounded run — no background processes left running after you close the panel. On success you get an execution-count summary; if a crash is found, you get the path to the saved failing input, a ready-to-copy command to re-run just that case, and the extracted failure detail.
+- **[PL]** Dodano panel **Fuzz Testing** oparty na natywnym fuzzerze Go (`go test -fuzz`): wybierz dowolną znalezioną w projekcie funkcję `FuzzXxx`, ustaw czas trwania i uruchom jeden, ograniczony czasowo przebieg — żadnych procesów w tle po zamknięciu panelu. Przy sukcesie dostajesz podsumowanie liczby wykonań; jeśli fuzzer znajdzie awarię, dostajesz ścieżkę do zapisanego wejścia, gotową do skopiowania komendę do odtworzenia tylko tego przypadku oraz wyciągnięty szczegół błędu.
+- **[EN]** The Fuzz Testing panel can generate an example fuzz test for you, the same way Coverage and Benchmarks already do — pick an open `.go` file, click "Generate Example Fuzz Test", and get a ready-to-fill skeleton with seed values and assertions marked as TODO.
+- **[PL]** Panel Fuzz Testing potrafi wygenerować przykładowy test fuzz, tak samo jak już robią to Coverage i Benchmarks — wybierz otwarty plik `.go`, kliknij "Generate Example Fuzz Test" i dostań gotowy do uzupełnienia szkielet z wartościami seed i asercjami oznaczonymi jako TODO.
+- **[EN]** Fuzz Testing can be assigned to a MacroPAD key, just like Coverage and Benchmarks — opening the panel with a key press works the same way; the fuzz run itself always starts manually from inside the panel.
+- **[PL]** Fuzz Testing można przypisać do klawisza MacroPAD, tak samo jak Coverage i Benchmarks — otwarcie panelu wciśnięciem klawisza działa tak samo; sam przebieg fuzzingu zawsze startuje ręcznie z poziomu panelu.
+
+---
+
+
+## [2.11.0] - 2026-08-09
+
+### Added / Dodano -- Test Coverage, Benchmarks & Dependency Graph / Pokrycie Testami, Benchmarki i Graf Zależności
+
+- **[EN]** Added a **Test Coverage Viewer**: runs your project's tests with coverage tracking, highlights covered and uncovered lines directly in the editor, and shows a sortable per-file coverage summary — so you can see at a glance which parts of your codebase still need tests.
+- **[PL]** Dodano **Test Coverage Viewer**: uruchamia testy projektu ze śledzeniem pokrycia, podświetla pokryte i niepokryte linie bezpośrednio w edytorze oraz pokazuje sortowalne podsumowanie pokrycia per plik — dzięki czemu od razu widać, które fragmenty kodu wciąż potrzebują testów.
+
+- **[EN]** Added a **Benchmark Runner** with persistent run history: execute your project's benchmarks with one click, compare any two past runs side by side (faster/slower/new/removed), and follow a chosen benchmark's performance trend over time on a chart.
+- **[PL]** Dodano **Benchmark Runner** z trwałą historią przebiegów: uruchamiasz benchmarki projektu jednym kliknięciem, porównujesz dowolne dwa wcześniejsze przebiegi obok siebie (szybciej/wolniej/nowy/usunięty) oraz śledzisz na wykresie trend wydajności wybranego benchmarku w czasie.
+
+- **[EN]** Added an **Interactive Dependency Graph**: visualizes your external module dependencies (click a node to reveal its own dependencies, double-click to open it on pkg.go.dev) side by side with your internal package structure. For smaller, single-package projects it automatically falls back to a file-level view, showing how your individual `.go` files relate to each other.
+- **[PL]** Dodano **Interaktywny Graf Zależności**: wizualizuje zewnętrzne zależności modułów (kliknięcie węzła odsłania jego własne zależności, podwójne kliknięcie otwiera go na pkg.go.dev) obok struktury wewnętrznych pakietów projektu. Dla mniejszych, jednopakietowych projektów automatycznie przełącza się na widok na poziomie plików, pokazując jak poszczególne pliki `.go` się ze sobą łączą.
+
+- **[EN]** Both the Coverage Viewer and Benchmark Runner can now generate example test/benchmark skeletons for you: pick an open `.go` file and click "Generate Example Tests" (or "...Benchmarks") to get ready-to-fill stubs for a couple of your functions, complete with TODO markers — a quick way to get started when a project has no tests yet.
+- **[PL]** Zarówno Coverage Viewer, jak i Benchmark Runner potrafią teraz wygenerować przykładowe szkielety testów/benchmarków: wybierz otwarty plik `.go` i kliknij "Generate Example Tests" (lub "...Benchmarks"), aby dostać gotowe do uzupełnienia szkielety dla kilku funkcji, ze znacznikami TODO — szybki start, gdy projekt nie ma jeszcze żadnych testów.
+
+- **[EN]** Added ready-made Benchmark and edge-case testing patterns to the Snippet Manager's Testing category — a basic benchmark, side-by-side sub-benchmark comparisons, and a nil/empty/error-path test pattern for quickly raising coverage.
+- **[PL]** Dodano gotowe wzorce benchmarków i testów przypadków brzegowych do kategorii Testing w Snippet Managerze — podstawowy benchmark, porównanie kilku implementacji obok siebie oraz wzorzec testu nil/pusty/ścieżka błędu do szybkiego podnoszenia pokrycia.
+
+### Fixed / Poprawiono -- Project Switching / Przełączanie Projektów
+
+- **[EN]** Fixed the Explorer view not reliably reappearing after selecting a project from the SunGo Projects list — it now switches back to the Explorer every time, regardless of what was previously visible.
+- **[PL]** Naprawiono niekonsekwentne pojawianie się widoku Explorera po wybraniu projektu z listy SunGo Projects — teraz zawsze przełącza z powrotem na Explorer, niezależnie od tego, co było wcześniej widoczne.
+
+---
+
+## [2.10.6] - [2.10.8] - 2026-07-
+
+### ⚠️ Test Build (Pre-release)
+### ⚠️ Wersje Testowe (Pre-release)
+
+---
+
+[2.10.5] - 2026-08-08
+
+### Changed / Zmieniono -- Bundled Build for Faster Startup / Zbundlowany build dla szybszego startu
+
+[EN] Switched the extension's build process to bundling: instead of shipping hundreds of separate JavaScript files, the entire extension now compiles down to a single optimized file. This resolves VS Code's "too many files" performance warning, noticeably reduces the installed extension's footprint, and speeds up how quickly the extension becomes ready after VS Code starts.
+[PL] Zmieniono proces budowania rozszerzenia na bundlowany: zamiast setek osobnych plików JavaScript, całe rozszerzenie kompiluje się teraz do jednego, zoptymalizowanego pliku. Rozwiązuje to ostrzeżenie VS Code o zbyt dużej liczbie plików, zauważalnie zmniejsza rozmiar zainstalowanego rozszerzenia i przyspiesza moment, w którym rozszerzenie jest gotowe do pracy po starcie VS Code.
+[EN] USB/MacroPAD hardware communication continues to work exactly as before — the low-level device driver was deliberately kept outside the bundle to preserve full compatibility across Windows, macOS, and Linux.
+[PL] Komunikacja z MacroPAD przez USB działa dokładnie tak samo jak wcześniej — sterownik niskopoziomowy został celowo pozostawiony poza bundlem, aby zachować pełną kompatybilność na Windows, macOS i Linuksie.
+
+---
+
+## [2.10.4] - 2026-08-07
+
+### Added / Dodano -- Saved Repository List for Publish Any Files to Any Repo / Lista zapisanych repozytoriów dla Publish Any Files to Any Repo
+
+- **[EN]** Added a saved repositories list to the **Publish Any Files to Any Repo** tool, letting you store up to 10 frequently used destinations and switch between them with a single click, while still being able to type a custom URL at any time. Repositories you successfully publish to are remembered automatically.
+- **[PL]** Dodano listę zapisanych repozytoriów do narzędzia **Publish Any Files to Any Repo**, pozwalającą zachować do 10 najczęściej używanych adresów docelowych i przełączać się między nimi jednym kliknięciem, z zachowaniem możliwości wpisania własnego adresu w dowolnej chwili. Repozytoria, do których udało się opublikować pliki, są zapamiętywane automatycznie.
+
+### Fixed / Poprawiono -- Isolated Working Folders & Automatic Cleanup / Izolowane foldery robocze i automatyczne czyszczenie
+
+- **[EN]** Fixed an issue where switching between repository URLs in **Publish Any Files to Any Repo** could leave behind a stale working folder tied to a previously used address. Each repository now uses its own dedicated, isolated working folder, which is automatically cleaned up after every publish attempt — eliminating any conflict or leftover state when moving between repositories.
+- **[PL]** Naprawiono problem, w którym przełączanie się między adresami repozytoriów w narzędziu **Publish Any Files to Any Repo** mogło pozostawiać nieaktualny folder roboczy powiązany z wcześniej użytym adresem. Każde repozytorium korzysta teraz z własnego, odizolowanego folderu roboczego, automatycznie czyszczonego po każdej próbie publikacji — co eliminuje ryzyko konfliktu lub pozostałości przy przełączaniu się między repozytoriami.
+
+- **[EN]** Further hardened the Project Notes single-instance safeguard on MacroPAD II so it now also recognizes notes already open in a background tab, not just the currently active one — fully eliminating any remaining edge case of duplicate windows.
+- **[PL]** Dodatkowo wzmocniono zabezpieczenie pojedynczej instancji Project Notes na MacroPAD II, tak aby rozpoznawało również notatki otwarte w tle, a nie tylko w aktywnej zakładce — całkowicie eliminując pozostałe przypadki powielania okien.
+
+
+---
+## [2.10.3] - 2026-08-07
+
+### Performance & Optimization / Wydajność i optymalizacja
+
+- **[EN]** Significantly improved the refresh speed of the Tools tab through targeted code refactoring and performance optimizations. Streamlined execution logic to enhance overall system responsiveness.
+- **[PL]** Znacząco przyspieszono odświeżanie zakładki Tools dzięki głębokiej refaktoryzacji kodu oraz optymalizacjom wydajnościowym. Zoptymalizowano logikę wykonywania operacji, poprawiając ogólną responsywność aplikacji.
+
+---
+
+## [2.10.2] - 2026-08-07
+
+### Fixed / Poprawiono -- MacroPAD II Hardware Detection & Settings Access / Wykrywanie sprzętu MacroPAD II i dostęp do ustawień
+
+- **[EN]** Fixed an issue where MacroPAD II was not properly detected by the extension and the Pad Settings panel became inaccessible following bundle configuration changes in the previous build. Restored full native HID detection and seamless access to hardware configuration views.
+- **[PL]** Naprawiono problem, w którym MacroPAD II nie był prawidłowo wykrywany przez rozszerzenie, a panel ustawień pada pozostawał niedostępny po zmianach w konfiguracji bundlera z poprzedniej kompilacji. Przywrócono pełne natywne wykrywanie HID oraz bezproblemowy dostęp do widoków konfiguracji sprzętu.
+
+---
+
+## [2.10.1] - 2026-08-07
+
+### Fixed / Poprawiono -- Project Notes Multi-Launch Guard on MacroPAD II / Zabezpieczenie przed wielokrotnym uruchamianiem Project Notes z MacroPAD II
+
+- **[EN]** Resolved a issue where invoking the **Project Notes** tool via any hardware key (A, B, C, S1, or S2) on MacroPAD II caused the notes view to launch multiple times or spawn duplicate panel instances. Key press handling for Project Notes now enforces a strict single-instance debounce and focus check, ensuring smooth, predictable navigation without window clutter.
+- **[PL]** Rozwiązano problem, w którym wywołanie narzędzia **Project Notes** za pomocą dowolnego klawisza fizycznego (A, B, C, S1 lub S2) na MacroPAD II powodowało wielokrotne uruchamianie widoku notatek lub tworzenie zduplikowanych instancji panelu. Obsługa naciśnięcia klawisza dla Project Notes wymusza teraz rygorystyczną kontrolę pojedynczej instancji oraz wyciszanie powtórzeń (debounce), co gwarantuje płynne i przewidywalne działanie bez powielania okien.
+
+---
+
+## [2.10.0] - 2026-08-05
+
+### Added / Dodano -- Unique Key Assignment & Adaptive Label Styles / Unikalne przypisania klawiszy i adaptacyjny styl etykiet
+
+- **[EN]** Introduced unique tool-to-key assignment for the MacroPAD: as soon as a tool is bound to key A, B, C, S1 or S2, it automatically disappears from the other keys' selection lists, making duplicate assignments impossible to create directly from the UI.
+- **[PL]** Wprowadzono unikalne przypisania narzędzi do klawiszy MacroPAD: gdy narzędzie zostanie przypisane do klawisza A, B, C, S1 lub S2, automatycznie znika z list wyboru pozostałych klawiszy, co eliminuje możliwość przypadkowego zdublowania przypisania.
+
+- **[EN]** Added automatic conflict resolution with a friendly notification: if a duplicate assignment is ever detected (e.g. carried over from an older configuration), SunGo clears the outdated one and informs you which key was affected.
+- **[PL]** Dodano automatyczne rozwiązywanie konfliktów wraz z czytelnym powiadomieniem: jeśli kiedykolwiek wykryty zostanie zdublowany przydział (np. z wcześniejszej konfiguracji), SunGo porządkuje starsze przypisanie i informuje, którego klawisza to dotyczyło.
+
+- **[EN]** Added a new "Tools label style" option in Pad Settings, letting you choose how the assigned key marker is displayed next to each entry in the SunGo Tools panel: plain text, text with an emoji marker, or text with a colored icon.
+- **[PL]** Dodano nową opcję "Styl etykiety w Tools" w ustawieniach pada, pozwalającą wybrać sposób wyświetlania znacznika przypisanego klawisza obok narzędzia w panelu SunGo Tools: sam tekst, tekst ze znacznikiem emoji lub tekst z kolorową ikoną.
+
+### Fixed / Poprawiono -- Cross-Platform Label Rendering & Full Tool Coverage / Renderowanie etykiet na różnych platformach i pełne pokrycie narzędzi
+
+- **[EN]** Fixed the key-assignment marker rendering incorrectly on some platforms (appearing as a blank square on Linux or as literal placeholder text on Windows) by introducing a colored-icon indicator that renders reliably across Windows, macOS, and Linux.
+- **[PL]** Naprawiono nieprawidłowe wyświetlanie znacznika przypisanego klawisza na niektórych platformach (puste kwadraty na Linuksie lub dosłowny tekst zastępczy na Windows), wprowadzając wskaźnik w postaci kolorowej ikony, który renderuje się poprawnie na Windows, macOS i Linuksie.
+
+- **[EN]** Expanded the tool selection lists in Pad Settings to cover all 14 available SunGo Tools (previously only 10 were selectable), and completed the remaining English/Polish translation entries for full localization coverage.
+- **[PL]** Rozszerzono listy wyboru narzędzi w ustawieniach pada o wszystkie 14 dostępnych narzędzi SunGo (wcześniej dostępnych było tylko 10) oraz uzupełniono brakujące wpisy tłumaczeń angielskich i polskich dla pełnego pokrycia lokalizacji.
+
+---
+
+## [2.9.2] - 2026-08-05
+
+### Fixed / Poprawiono
+- **[EN]** Fixed live refresh of SunGo Tools Explorer entries so MacroPAD key prefix labels update immediately after assignment changes.
+- **[PL]** Naprawiono odświeżanie panelu SunGo Tools na żywo, dzięki czemu prefiksy przypisanych klawiszy MacroPAD aktualizują się od razu po zmianie funkcji.
+
+---
+
+## [2.9.1] - 2026-08-05
+
+### Added / Dodano
+- **[EN]** Displayed assigned SunGO MacroPAD II key markers (`A`, `B`, `C`, `S1`, `S2`) next to SunGo Tools panel entries for instant hardware mapping visibility.
+- **[PL]** Wyświetlanie przypisango klawisza SunGO MacroPAD II (`A`, `B`, `C`, `S1`, `S2`) przy pozycjach panelu SunGo Tools, umożliwiając szybkie rozpoznanie przypisania.
+
+### Changed / Zmieniono
+- **[EN]** Aligned tool labels with fixed-width key prefixes in the Explorer tree view for a cleaner and more consistent layout.
+- **[PL]** Wyrównano etykiety narzędzi w widoku drzewa Explorera za pomocą stałych prefiksów klawiszy, poprawiając czytelność układu.
+
+---
+
+## [2.9.0] - 2026-07-29
+
+### Added / Dodano -- Built-in Documentation Generator / Wbudowany Generator Dokumentacji
+
+- **[EN]** Added an automated Documentation Generator module in Webview that scans project architecture, parses headers via `headerGen.ts`, inspects `go.mod` (module name and Go version), executes `go list -json ./...` with a custom stream parser, and builds a clean workspace directory tree.
+- **[PL]** Dodano zautomatyzowany moduł Generatora Dokumentacji w Webview, który skanuje strukturę projektu, analizuje nagłówki przez `headerGen.ts`, odczytuje `go.mod` (nazwę modułu i wersję Go), uruchamia `go list -json ./...` z własnym parserem strumienia oraz generuje czyste drzewo katalogów obszaru roboczego.
+
+- **[EN]** Implemented structured document generation (`Docs/README.<LANG>.md`, `ARCHITECTURE`, `API`, `CONTRIBUTING`) following the "README = index + links" architectural rule, with automatic EN/PL cross-linking support.
+- **[PL]** Zaimplementowano generowanie ustrukturyzowanych dokumentów (`Docs/README.<LANG>.md`, `ARCHITECTURE`, `API`, `CONTRIBUTING`) zgodnie z zasadą „README = indeks + odnośniki”, wraz z automatycznym podlinkowaniem wersji językowej EN/PL.
+
+### Changed & Optimized / Zmieniono i Zoptymalizowano -- Webview UI Alignment / Spójność UI Webview
+
+- **[EN]** Unified Generator UI with dark theme styling matching `PadSettingsViewNoDevice` (`#1e1e1e` / `#32CD32`), including live directory tree preview, PL/EN language toggle, and dual-language generation options.
+- **[PL]** Ujednolicono interfejs Generatora z ciemnym motywem graficznym zgodnym z `PadSettingsViewNoDevice` (`#1e1e1e` / `#32CD32`), dodając podgląd drzewa katalogów na żywo, przełącznik języka PL/EN oraz opcję jednoczesnej generacji w obu językach.
+
+---
+
+
+## [2.8.0] - 2026-07-27
+
+### Added / Dodano -- In-Doc Search Engine / Lokalna wyszukiwarka w dokumentacji
+
+- **[EN]** Added a fast, client-side search engine for rendered documentation (`docBody`). Features a "🔎 Find" topbar button and `Ctrl+F` webview shortcut, real-time match highlighting (`<mark>`) preserving DOM syntax highlighting, match counter (`n/N`), arrow/keyboard navigation with auto-scroll to the active highlight, and instant dismissal via `Esc` or `✕`.
+- **[PL]** Dodano szybką, lokalną wyszukiwarkę treści wewnątrz wyrenderowanej dokumentacji (`docBody`). Oferuje przycisk „🔎 Find” na górnym pasku, skrót `Ctrl+F` (przechwytywany w webview), dynamiczne podświetlanie trafień (`<mark>`) bez naruszania kolorowania składni (przeszukiwanie węzłów tekstowych DOM), licznik wyników (`n/N`), nawigację klawiaturą z auto-scrollem do aktywnego elementu oraz szybkie zamykanie klawiszem `Esc` lub przyciskiem `✕`.
+
+### Changed / Zmieniono -- Status Bar Branding & MacroPAD Alignment / Aktualizacja paska stanu i spójność z MacroPAD
+
+- **[EN]** Updated status bar item label from "SunGO Creator" to "Project Creator" and added a rocket icon, aligning visual cues with Key #2 on SunGo MacroPAD I and II.
+- **[PL]** Zmieniono etykietę na belce stanu z „SunGO Creator” na „Project Creator” oraz dodano ikonę rakiety, zapewniając pełną spójność wizualną z klawiszem nr 2 na urządzeniach SunGo MacroPAD I i II.
+
+### Optimized / Zoptymalizowano -- Performance & Webview Rendering / Optymalizacja wydajności i renderowania
+
+- **[EN]** Refactored search algorithm and webview script execution for zero-latency DOM traversal and overall memory footprint reduction.
+- **[PL]** Przeprowadzono optymalizację kodu i algorytmu przeszukiwania drzewa DOM wewnątrz webview, co zapewnia natychmiastowe działanie bez ponownego odpytywania źródła oraz mniejsze zużycie zasobów.
+
+---
+
+
 ## [2.7.9] - 2026-07-24
 
 ### Fixed / Poprawiono -- Encoder Zero-Value Handling / Obsługa zerowych raportów enkodera
@@ -245,6 +705,12 @@
 - **[PL]** Przeprowadzono gruntowne czyszczenie strukturalne oraz refaktoryzację kodu w celu zwiększenia czytelności i szybkości działania aplikacji.
 - **[EN]** Enhanced system resource utilization and enforced stricter type safety across hardware communication layers.
 - **[PL]** Zoptymalizowano zużycie zasobów systemowych oraz zaostrzono kontrolę typów w warstwach komunikacji niskopoziomowej.
+
+---
+
+## [2.5.7]  -  [2.5.9]
+
+- Testing wersion -- 
 
 ---
 
