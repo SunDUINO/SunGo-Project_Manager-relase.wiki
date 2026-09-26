@@ -62,3 +62,15 @@ Every built package lands in the same **`bin/`** folder your regular builds alre
 
 ```json
 "sungo.package.linuxDefaultFormats": ["deb", "rpm"]
+
+```
+---
+## ⚠️ Common Issues
+
+**"Some formats failed" after building** – Open the notification for details; each format fails independently, so a problem with `.rpm` won't stop `.deb` or AppImage from building successfully.
+
+**Tool not found even though I just installed it** – Make sure the install location is actually on your shell's `PATH`, and that you opened a *new* VS Code terminal (or reloaded the window) after installing — an already-open terminal won't pick up a `PATH` change made outside it.
+
+**AppImage build fails with a FUSE-related error** – Some minimal/containerized Linux environments don't have FUSE available, which `appimagetool` itself may need at runtime. Check your distro's docs for enabling FUSE, or run inside a desktop environment where it's typically already present.
+
+**Package for Linux doesn't appear in the Tools panel** – This tool is intentionally hidden outside native Linux builds. If you're on Linux and still don't see it, make sure you're not cross-compiling (check your `sungo.build.targetOS` setting).
