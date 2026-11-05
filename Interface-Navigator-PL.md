@@ -1,5 +1,4 @@
-
-# [PL] SunGo Nawigator Zgodności Interfejsów – Instrukcja instalacji i użytkowania
+# SunGo Nawigator Zgodności Interfejsów – Instrukcja instalacji i użytkowania
 
 SunGo zawiera wbudowany CodeLens, który odpowiada na dwa pytania dokładnie tam, gdzie czytasz kod: "które typy implementują ten interfejs?" i "jakie interfejsy implementuje ten typ?"
 
@@ -11,7 +10,7 @@ Nie wymaga żadnych zewnętrznych narzędzi — to samodzielny analizator, ta sa
 
 ## 📋 Krok 1 – Po prostu otwórz plik Go
 
-W momencie otwarcia dowolnego pliku `.go` w projekcie, SunGo skanuje w tle cały workspace i dodaje małe klikalne etykiety (CodeLensy) bezpośrednio nad każdą deklaracją `interface` i nazwanego typu. Nie trzeba niczego konfigurować ani włączać.
+W momencie otwarcia dowolnego pliku `.go` w projekcie, SunGo skanuje w tle cały workspace i dodaje małe klikalne etykiety (CodeLensy) bezpośrednio nad interfejsami zadeklarowanymi w projekcie i typami, które je implementują. Nie trzeba niczego konfigurować ani włączać.
 
 ---
 
@@ -37,7 +36,9 @@ type File struct { ... }
 
 Kliknięcie pokazuje, które interfejsy ten typ spełnia, z tym samym zachowaniem przejścia / szybkiego wyboru.
 
-Lens pojawia się tylko przy typach i interfejsach, które mają co najmniej jedną metodę — zwykły struct z danymi bez metod nie może niczego implementować, więc pozostaje bez lensa, żeby nie zaśmiecać widoku.
+Lens pojawia się tylko przy typach i interfejsach, które mają co najmniej jedną metodę — zwykły struct z danymi bez metod nie może niczego implementować, więc pozostaje bez lensa, żeby nie zaśmiecać widoku. Typ musi też implementować interfejs zadeklarowany w tym projekcie: typ, który spełnia tylko interfejs z biblioteki standardowej (`error`, `fmt.Stringer`), nie dostaje lensa, a projekt bez własnych interfejsów nie pokazuje żadnych lensów.
+
+Liczą się też metody, które struct dostaje przez osadzenie innego structa lub interfejsu z tego projektu.
 
 ---
 
@@ -45,9 +46,13 @@ Lens pojawia się tylko przy typach i interfejsach, które mają co najmniej jed
 
 Indeks jest automatycznie przebudowywany za każdym razem, gdy **zapisujesz** plik `.go`. Jeśli właśnie wykonałeś duże przemianowanie lub refaktoring w wielu plikach bez zapisywania każdego z osobna (np. znajdź-i-zamień w całym projekcie), użyj wpisu **🧩 Interface Navigator (Refresh)** w panelu SunGo Tools, żeby wymusić pełne przeindeksowanie.
 
+Po odświeżeniu dymek i ramka pod Gopherem pokazują, co znaleziono: liczbę interfejsów, typów implementujących i sprawdzonych plików `.go`. Ramka aktualizuje się przy zapisie pliku `.go`, a zamykasz ją przyciskiem ✕. Gdy w projekcie nie ma interfejsów z metodami, oba o tym informują, zamiast zgłaszać sukces.
+
 ---
 
 ## ⚠️ Częste problemy
+
+**Nie widać żadnych lensów** – Lensy pojawiają się tylko nad interfejsami zadeklarowanymi w projekcie i nad typami, które je implementują, więc w większości plików może ich nie być. Użyj **Interface Navigator (Refresh)** i sprawdź ramkę pod Gopherem: jeśli nie pokazuje interfejsów, nie ma czego oznaczać. Plik musi też leżeć w otwartym folderze projektu, a ustawienie VS Code `editor.codeLens` musi być włączone.
 
 **"No implementations found" przy interfejsie, o którym wiem, że ma implementacje** – Sprawdź, czy zarówno sygnatury metod interfejsu, jak i sygnatury metod implementującego typu, są zapisane w jednej linii kończącej się na `{` (standardowy styl `gofmt`) — sygnatury rozbite na kilka linii nie są indeksowane w tej wersji. Sprawdź też, czy sygnatury metod pasują *dokładnie*, łącznie z typami parametrów i wartości zwracanych (nie tylko nazwami).
 
@@ -58,7 +63,14 @@ Indeks jest automatycznie przebudowywany za każdym razem, gdy **zapisujesz** pl
 **Lensy nie aktualizują się po zamknięciu i ponownym otwarciu VS Code** – Powinny pojawić się ponownie automatycznie przy następnym otwarciu pliku Go; jeśli nie, użyj ręcznego wpisu **Interface Navigator (Refresh)** w SunGo Tools.
 
 ---
+
+## 🧪 Przykład
+
 ```go
+
+//EN
+//This code demonstrates how the Interface Navigator tool works. It includes examples of 
+//types and their respective implementations. 
 
 //PL
 //Ten kod pozwala zobrazować działanie narzędzia Interface Navigator. 
@@ -115,3 +127,5 @@ func main() {
 	fmt.Println("Square area:", Square{Side: 3}.Area())
 	fmt.Println("Logger name:", Logger{Prefix: "app"}.Name())
 }
+
+```
