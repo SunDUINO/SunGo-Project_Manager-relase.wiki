@@ -1,4 +1,4 @@
-# [EN] SunGo Interface Satisfaction Navigator – Setup & Usage Guide
+# SunGo Interface Satisfaction Navigator – Setup & Usage Guide
 
 SunGo includes a built-in CodeLens that answers two questions right where you're reading the code: "which types implement this interface?" and "which interfaces does this type implement?"
 
@@ -10,7 +10,7 @@ No external tools required — this is a self-contained analyzer, same philosoph
 
 ## 📋 Step 1 – Just open a Go file
 
-The moment you open any `.go` file in your project, SunGo scans your whole workspace in the background and adds small clickable labels (CodeLenses) directly above every `interface` and named type declaration. There's nothing to configure or turn on.
+The moment you open any `.go` file in your project, SunGo scans your whole workspace in the background and adds small clickable labels (CodeLenses) directly above interfaces declared in the project and the types that implement them. There's nothing to configure or turn on.
 
 ---
 
@@ -36,7 +36,9 @@ type File struct { ... }
 
 Click it to see which interfaces this type satisfies, with the same jump / quick-pick behavior.
 
-Only types and interfaces that actually have at least one method get a lens — a plain data struct with no methods can't implement anything, so it stays lens-free to avoid clutter.
+Only types and interfaces that actually have at least one method get a lens — a plain data struct with no methods can't implement anything, so it stays lens-free to avoid clutter. A type also needs to implement an interface declared in this project: a type that only satisfies a standard library interface (`error`, `fmt.Stringer`) gets no lens, and a project with no interfaces of its own shows no lenses at all.
+
+Methods a struct gets by embedding another struct or an interface from this project are counted too.
 
 ---
 
@@ -44,9 +46,13 @@ Only types and interfaces that actually have at least one method get a lens — 
 
 The index is rebuilt automatically every time you **save** a `.go` file. If you've just done a large rename or refactor across many files without saving each one individually (e.g. a search-and-replace across the whole project), use the **🧩 Interface Navigator (Refresh)** entry in the SunGo Tools panel to force a full re-index.
 
+After a refresh, a message and a frame under Gopher show what was found: the number of interfaces, implementing types and scanned `.go` files. The frame updates when you save a `.go` file, and you close it with ✕. If the project has no interfaces with methods, both tell you so instead of reporting success.
+
 ---
 
 ## ⚠️ Common Issues
+
+**No lenses at all** – Lenses appear only above interfaces declared in the project and the types that implement them, so most files may have none. Run **Interface Navigator (Refresh)** and check the frame under Gopher: if it shows no interfaces, there is nothing to label. The file must also be inside the open project folder, and the VS Code setting `editor.codeLens` must be on.
 
 **"No implementations found" on an interface I know has implementers** – Check that both the interface's method signatures and the implementing type's method signatures are written on a single line ending in `{` (standard `gofmt` style) — multi-line signatures aren't indexed in this version. Also double check the method signatures match *exactly*, including parameter and return types (not just names).
 
@@ -57,12 +63,18 @@ The index is rebuilt automatically every time you **save** a `.go` file. If you'
 **Lenses don't update after I close and reopen VS Code** – They should appear again automatically the next time a Go file is opened; if not, use the manual **Interface Navigator (Refresh)** entry in SunGo Tools.
 
 ---
+
+## 🧪 Example
+
 ```go
 
 //EN
 //This code demonstrates how the Interface Navigator tool works. It includes examples of 
 //types and their respective implementations. 
 
+//PL
+//Ten kod pozwala zobrazować działanie narzędzia Interface Navigator. 
+//Zawiera praktyczne przykłady typów oraz odpowiadających im implementacji.
 
 package main
 
@@ -115,3 +127,5 @@ func main() {
 	fmt.Println("Square area:", Square{Side: 3}.Area())
 	fmt.Println("Logger name:", Logger{Prefix: "app"}.Name())
 }
+
+```
