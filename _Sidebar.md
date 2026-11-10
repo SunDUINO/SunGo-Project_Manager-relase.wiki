@@ -20,7 +20,7 @@
 * [[Profiler (pprof)|Profiler-EN]]
 * [[Binary Analyser|BinaryAnalizer-EN]]
 * [[Dependency Graph|Dependency-EN]]
-* [[Benchmark Runer|Benchmark-EN]]
+* [[Benchmark Runner|Benchmark-EN]]
 * [[Build Diff|BuildDiff-EN]]
 * [[Code Review|CodeReview-EN]]
 * [[Test Coverage Viewer|Coverage-EN]]
@@ -36,22 +36,26 @@
 * [[Publish Any File to Any Repo|PublishAnyRepo-EN]]
 * [[Snippet Manager|Snippet-EN]]
 * [[Linux Packaging|LinuxPackaging-EN]]
+* [[Remote Build (SSH)|RemoteBuild-EN]]
 * [[Translations (i18n)|Translations(i18n)-EN]]
 * [[Struct Field Alignment-EN]]
 * [[Interface Navigator-EN]]
-* [[Unchecked Error Scaner-EN]]
+* [[Unchecked Error Scanner|Unchecked-Error-Scaner-EN]]
 
 
 ### 📖 Whats New ?
 
+* [[v2.27.0|v2.27.0-EN]]
+* [[v2.26.5|v2.26.5-EN]]
+* [[v2.26.4|v2.26.4-EN]]
 * [[v2.26.3|v2.26.3-EN]]
-* [[v2.26.2|v2.26.2-EN]]
-* [[v2.26.1|v2.26.1-EN]]
-* [[v2.26.0|v2.26.0-EN]]
 
 <details>
 <summary><i>... Show previous versions</i></summary>
 
+* [[v2.26.2|v2.26.2-EN]]
+* [[v2.26.1|v2.26.1-EN]]
+* [[v2.26.0|v2.26.0-EN]]
 * [[v2.25.0|v2.25.0-EN]]
 * [[v2.24.0|v2.24.0-EN]]
 * [[v2.23.3|v2.23.3-EN]]
@@ -164,7 +168,7 @@
 * [[Profiler (pprof)|Profiler-PL]]
 * [[Binary Analyser|BinaryAnalizer-PL]]
 * [[Dependency Graph|Dependency-PL]]
-* [[Benchmark Runer|Benchmark-PL]]
+* [[Benchmark Runner|Benchmark-PL]]
 * [[Build Diff|BuildDiff-PL]]
 * [[Code Review|CodeReview-PL]]
 * [[Test Coverage Viewer|Coverage-PL]]
@@ -180,22 +184,26 @@
 * [[Publish Any File to Any Repo|PublishAnyRepo-PL]]
 * [[Snippet Manager|Snippet-PL]]
 * [[Linux Packaging|LinuxPackaging-PL]]
+* [[Zdalny build (SSH)|RemoteBuild-PL]]
 * [[Translations (i18n)|Translations(i18n)-PL]]
 * [[Struct Field Alignment-PL]]
 * [[Interface Navigator-PL]]
-* [[Unchecked Error Scaner-PL]]
+* [[Unchecked Error Scanner|Unchecked-Error-Scaner-PL]]
 
 
 ### 📖 Co nowego
 
+* [[v2.27.0|v2.27.0]]
+* [[v2.26.5|v2.26.5]]
+* [[v2.26.4|v2.26.4]]
 * [[v2.26.3|v2.26.3]]
-* [[v2.26.2|v2.26.2]]
-* [[v2.26.1|v2.26.1]]
-* [[v2.26.0|v2.26.0]]
 
 <details>
 <summary><i>... Pokaż starsze wersje</i></summary>
 
+* [[v2.26.2|v2.26.2]]
+* [[v2.26.1|v2.26.1]]
+* [[v2.26.0|v2.26.0]]
 * [[v2.25.0|v2.25.0]]
 * [[v2.24.0|v2.24.0]]
 * [[v2.23.3|v2.23.3]]

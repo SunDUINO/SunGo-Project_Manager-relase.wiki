@@ -14,9 +14,10 @@
 
 ### 🌟 Key Highlights
 * **Project Templates:** Clone and initialize Go projects from Git in seconds.
-* **CGO Support:** Automated cross-compilation for Windows, Linux, and macOS.
+* **Build everywhere:** Windows and Linux builds, CGO cross-compilation guides, Remote Build over SSH (Linux ⇄ Windows, Android APK).
 * **Smart Profiling:** Integrated `pprof` tools for CPU and Memory analysis.
-* **Gopher Assistant:** Your coding companion responding to build events.
+* **Agent Gophersun:** An animated Gopher that reacts to builds, tests, GitHub and your clicks.
+* **SunGO MacroPAD (optional):** A hardware pad with status colors and tool results on its LCD.
 
 👉 **[[Get Started with English Documentation|Home-EN]]**
 
@@ -28,9 +29,10 @@
 
 ### 🌟 Najważniejsze funkcje
 * **Szablony projektów:** Klonuj i inicjalizuj projekty Go z Git w kilka sekund.
-* **Wsparcie CGO:** Automatyczna kompilacja skrośna dla Windows, Linux i macOS.
+* **Budowanie wszędzie:** buildy Windows i Linux, przewodniki kompilacji skrośnej CGO, zdalny build przez SSH (Linux ⇄ Windows, APK Androida).
 * **Smart Profiling:** Zintegrowane narzędzia `pprof` do analizy CPU i pamięci.
-* **Gopher Assistant:** Twój asystent reagujący na zdarzenia w terminalu.
+* **Agent Gophersun:** animowany Gopher, który reaguje na buildy, testy, GitHuba i kliknięcia.
+* **SunGO MacroPAD (opcjonalnie):** sprzętowy pad z kolorami stanu i wynikami narzędzi na LCD.
 
 👉 **[[Przejdź do polskiej dokumentacji|Home-PL]]**
 

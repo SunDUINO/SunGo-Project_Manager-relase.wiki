@@ -6,7 +6,7 @@
 Jak zbudować własny pad 3x3 + 3 z RGB 
 dwoma encoderami i LCD 240x240 , jest to rozwiniecie poprzedniej wersji v1. 
 
-Poniżej znajduje się kompletny opis dla osób chcących zbudować własny egzemplarz MacroPADa. Firmware jest już w wersji stabilnej i w pełni współpracuje z dedykowaną wtyczką do **VSCode**, więc możecie śmiało przystępować do prac.
+Poniżej znajduje się kompletny opis dla osób chcących zbudować własny egzemplarz MacroPADa. Firmware jest w wersji stabilnej (7.x) i w pełni współpracuje z dedykowaną wtyczką do **VSCode**, więc możecie śmiało przystępować do prac.
 
 ---
 
@@ -16,7 +16,7 @@ Poniżej znajduje się kompletny opis dla osób chcących zbudować własny egze
 * **Podświetlenie:** 12x dioda adresowalna **WS2812B** (można wykorzystać pociętą taśmę LED).
 * **Encodery:**  2x Encoder dowolny przykręcany do obudowy.
 * **Wyświetlacz:**  1,54" TFT 240x240 SPI z kontrolerem ST7789
-* **Mikrokontroler:** Płytka z układem **RP2040** (rekomendowane: Pimoroni PGA2040, Waveshare RP2040 Zero lub inne zgodne).
+* **Mikrokontroler:** Płytka z układem **RP2040** i co najmniej 2 MB flash (rekomendowane: Pimoroni PGA2040, Waveshare RP2040 Zero lub inne zgodne).
 * **Okablowanie:** Cienkie przewody, opcjonalnie kawałek skrętki komputerowej (świetnie nadaje się jako sztywny drut do łączenia matrycy).
 * **Obudowa:** Wydruk 3D. W projekcie wykorzystano zmodyfikowany model, używany w wersji 1.  Potrzebne pliki dostępne na Githubie https://github.com/SunDUINO/SunGo-Project_Manager-relase/tree/main/hardware/SunGO_PAD_v2/3D
 
@@ -102,21 +102,20 @@ LED6 (SW7) ──► LED7 (SW8) ──► LED8 (SW9) ──►|
 
 ---
 
-## UWAGA:  SunGo MacroPAD II wymaga najnowszej wersji wtyczki SunGO Project Manager
--- od wersji v2.3.7 SunGO Project Manager - Wprowadziłem rozpoznawanie hardware
--- firmware 5.0 dla SunGO MacroPAD II  nie działa z wcześniejszymi wersjami wtyczki.
+## ✅ Wtyczka i firmware (stan: listopad 2026)
 
-<img width="464" height="78" alt="Zrzut ekranu 2026-04-30 213136" src="https://github.com/user-attachments/assets/9cfe653e-23e7-4937-9ab5-f7b107e89c4a" />
+Firmware jest stabilny i współpracuje z wtyczką **SunGo Project Manager** (aktualny firmware **7.0.2**, zalecana wtyczka **2.27.0** lub nowsza).
 
+Co potrafi pad z firmware 7.x:
 
-Rozpoznawanie hardware we wtyczce jest związane z rozbudową panelu konfiguracji MacroPAD,a  w zwiazku z nowymi funkcjami
-Nowy panel Konfiguracji będzie dostępny we wtyczce niebawem. Na chwilę obecną w testowym firmware MacroPAD zachował fukcjonalność 
-wersji 1 z dodatkową wizualizacją na LCD 
+* **Kolory stanu** – klawisze świecą na zielono / żółto / czerwono zależnie od stanu Build, Run, Test i linterów.
+* **Ikony narzędzi** – LCD pokazuje ikonę narzędzia uruchomionego z pada albo z belki statusu VS Code.
+* **Hologram z wynikiem** (firmware 7.0.0+) – po Go Build, Go Fmt, Import All, Test, go vet, Code Review, Sign i Remote Build LCD pokazuje wynik przez 5 sekund: 🟢 sukces, 🟡 uwagi, 🔴 błąd, do trzech wierszy (np. rozmiar binarki, `14/14 passed`, `main.go:42`). Klawisze i enkodery w tym czasie działają normalnie (firmware 7.0.2).
+* **Gophersun** – animowany Gopher na ekranie spoczynku.
+* **Sety klawiszy A/B/C** (wtyczka 2.27.2) – do 8 zestawów komend, kolorów i nazw dla klawiszy A, B i C, przełączanych pozycją **ABC** na belce statusu.
+* **Enkodery** – ENC0 działa jako rolka myszy albo enkoder do przypisania, ENC1 i oba przyciski enkoderów przypisujesz w ustawieniach pada.
 
-<img width="718" height="375" alt="Zrzut ekranu 2026-04-28 214445" src="https://github.com/user-attachments/assets/be5b7a7a-3c1b-4587-a19a-3aef516b25b9" />
-
-<img width="800" height="600" alt="101af0ae5a8ebf573c19cf5da10ae5aa" src="https://github.com/user-attachments/assets/60a1e979-1cd1-4137-9082-caa80c459c55" />
-
+> 💾 **Pamięć flash:** od firmware 7.0.1 ten sam plik `.uf2` działa na płytkach z **2 MB** i **8 MB** flash (np. Waveshare RP2040 Zero i Pimoroni PGA2040).
 
 ---
 ## UWAGA !!
@@ -143,16 +142,23 @@ https://github.com/SunDUINO/SunGo-Project_Manager-relase/blob/main/README.md#-li
    
 ## 💾 Oprogramowanie i konfiguracja
 
-Firmware dla Macropada V2  bedzie dostepne niebawem ....
+### Aktualizacja firmware z wtyczki (zalecane)
 
-Instalacja Firmware
-Przygotuj plik firmware w formacie .uf2.
+Otwórz ustawienia pada w VS Code i użyj **Firmware Update**. Wtyczka sprawdza najnowszą wersję, pobiera plik `.uf2`, przełącza pad w tryb bootloadera (LCD pokazuje **FW UPDATE**), kopiuje plik, a pad sam się restartuje. Działa na Windows i Linuksie.
 
-Podłącz płytkę RP2040 do komputera, trzymając wciśnięty przycisk BOOTSEL.
+> ⚠️ Po aktualizacji do firmware **7.0.1 lub nowszego** tryb systemu jednorazowo wraca do Windows. Na Linuksie po aktualizacji naciśnij raz **1+7+9** (🔴 3 czerwone mignięcia = Linux).
 
-Urządzenie zostanie wykryte jako dysk wymienny.
+### Instalacja ręczna
 
-Przeciągnij i upuść plik .uf2 na ten dysk. Po poprawnym wgraniu, MacroPAD zrestartuje się i będzie gotowy do pracy.
+Pobierz plik `.uf2` z GitHuba (link niżej).
+
+Tryb bootloadera włączysz na dwa sposoby:
+* przytrzymaj **BOOTSEL** na płytce RP2040 i podłącz USB, albo
+* na działającym padzie naciśnij jednocześnie **9 + A + C** (klawisze 9, 10 i 12) – awaryjne wejście do bootloadera.
+
+Pad pojawi się jako dysk wymienny **RPI-RP2**. Przeciągnij na niego plik `.uf2`. Po wgraniu MacroPAD zrestartuje się i będzie gotowy do pracy. Tak samo wrócisz do starszego firmware.
+
+Changelog firmware: https://github.com/SunDUINO/SunGo-Project_Manager-relase/blob/main/hardware/SunGO_PAD_v2/changelog.md
 
 Keycapy
 Jeśli korzystasz z drukarki Bambu Lab z systemem AMS (np. model A1), w załączniku znajdziesz dedykowane projekty keycapów, które pozwolą Ci na estetyczne wykończenie projektu.

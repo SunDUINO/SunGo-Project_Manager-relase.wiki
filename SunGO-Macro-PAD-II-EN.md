@@ -5,7 +5,7 @@
 
 How to build your own 3x3 + 3 pad with RGB, dual encoders, and a 240x240 LCD. This is an evolution of the previous v1 version.
 
-Below is a complete description for anyone wishing to build their own unit. The firmware is already in a stable version and fully integrates with the dedicated **VSCode** extension, so you can confidently start your project.
+Below is a complete description for anyone wishing to build their own unit. The firmware is stable (7.x) and fully integrates with the dedicated **VSCode** extension, so you can confidently start your project.
 
 ---
 
@@ -15,7 +15,7 @@ Below is a complete description for anyone wishing to build their own unit. The 
 * **Backlighting:** 12x **WS2812B** addressable LEDs (individual LEDs from a strip can be used).
 * **Encoders:** 2x standard rotary encoders (panel-mounted).
 * **Display:** 1.54" TFT 240x240 SPI with ST7789 controller.
-* **Microcontroller:** **RP2040** board (recommended: Pimoroni PGA2040, Waveshare RP2040 Zero, or compatible).
+* **Microcontroller:** **RP2040** board with at least 2 MB flash (recommended: Pimoroni PGA2040, Waveshare RP2040 Zero, or compatible).
 * **Wiring:** Thin wires; optionally, a piece of Ethernet cable (works great as stiff wire for matrix connections).
 * **Case:** 3D printed. The design features a modified model from version 1. Required files can be found on GitHub: https://github.com/SunDUINO/SunGo-Project_Manager-relase/tree/main/hardware/SunGO_PAD_v2/3D
 
@@ -107,14 +107,20 @@ GPIO17 -- CS
 GPIO20 -- DC
 GPIO21 -- RST
 ```
-## ⚠️ ATTENTION: Compatibility
-SunGo MacroPAD II requires the latest version of the SunGO Project Manager extension.
+## ✅ Extension & firmware (status: November 2026)
 
-Starting from version v2.3.7 - Hardware recognition introduced.
+The firmware is stable and works with the **SunGo Project Manager** extension (current firmware **7.0.2**, extension **2.27.0** or newer recommended).
 
-Firmware 5.0 for SunGo MacroPAD II is not compatible with earlier extension versions.
+What the pad does with firmware 7.x:
 
-Hardware recognition in the extension is linked to the expansion of the MacroPAD configuration panel and new features. The new Configuration panel will be available in the extension shortly. Currently, in the test firmware, the MacroPAD retains v1 functionality with added LCD visualization.
+* **Status colors** – keys light up green / yellow / red with the state of Build, Run, Test and the linters.
+* **Tool icons** – the LCD shows the icon of the tool started from the pad or from the VS Code status bar.
+* **Result hologram** (firmware 7.0.0+) – after Go Build, Go Fmt, Import All, Test, go vet, Code Review, Sign and Remote Build the LCD shows the result for 5 seconds: 🟢 success, 🟡 remarks, 🔴 error, with up to three lines (e.g. binary size, `14/14 passed`, `main.go:42`). Keys and encoders keep working meanwhile (firmware 7.0.2).
+* **Gophersun** – an animated Gopher on the idle screen.
+* **A/B/C key sets** (extension 2.27.2) – up to 8 sets of commands, colors and names for keys A, B and C, switched from the **ABC** item on the status bar.
+* **Encoders** – ENC0 works as a mouse wheel or as an assignable encoder, ENC1 and both push buttons are assignable in the pad settings.
+
+> 💾 **Flash size:** since firmware 7.0.1 one `.uf2` file works on boards with **2 MB** and **8 MB** flash (e.g. Waveshare RP2040 Zero and Pimoroni PGA2040).
 
 ## 🐧 Linux Setup
 Linux requires adding udev rules for the new device. Update your rules file if you had PAD v1 or create a new one at /etc/udev/rules.d/99-sungo.rules, adding the following:
@@ -139,16 +145,23 @@ https://github.com/SunDUINO/SunGo-Project_Manager-relase/blob/main/README.md#-li
 ---
 ## 💾 Software and Configuration
 
-Firmware for Macropad V2 will be available soon...
+### Firmware update from the extension (recommended)
 
-### Firmware Installation
-Prepare the firmware file in .uf2 format.
+Open the pad settings in VS Code and use **Firmware Update**. The extension checks the latest version, downloads the `.uf2`, switches the pad into bootloader mode (the LCD shows **FW UPDATE**), copies the file and the pad restarts by itself. It works on Windows and Linux.
 
-Connect the RP2040 board to your computer while holding the BOOTSEL button.
+> ⚠️ After updating to firmware **7.0.1 or newer** the system mode goes back to Windows once. On Linux press **1+7+9** once after the update (🔴 3 red flashes = Linux).
 
-The device will be detected as a removable drive.
+### Manual installation
 
-Drag and drop the .uf2 file onto this drive. Once successfully flashed, the MacroPAD will restart and be ready for use.
+Get the `.uf2` file from GitHub (link below).
+
+Enter bootloader mode in one of two ways:
+* hold **BOOTSEL** on the RP2040 board while connecting USB, or
+* on a working pad press **9 + A + C** together (keys 9, 10 and 12) – the emergency bootloader combo.
+
+The pad appears as a removable drive **RPI-RP2**. Drag and drop the `.uf2` file onto it. After flashing, the MacroPAD restarts and is ready to use. The same way you can go back to an older firmware.
+
+Firmware changelog: https://github.com/SunDUINO/SunGo-Project_Manager-relase/blob/main/hardware/SunGO_PAD_v2/changelog.md
 
 Keycaps
 If you are using a Bambu Lab printer with an AMS system (e.g., A1 model), you will find dedicated multi-color keycap projects in the attachments for a professional finish.
