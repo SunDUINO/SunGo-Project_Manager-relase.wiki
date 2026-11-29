@@ -1,6 +1,7 @@
 # Welcome to SunGo Project Manager 🚀
 
-<img width="887" height="335" alt="sungo_splash" src="https://github.com/user-attachments/assets/c814381d-4dbf-4be0-93d1-2388dec311d4" />
+
+<img width="919" height="364" alt="splash_2 29 0_EN" src="https://github.com/user-attachments/assets/bbbf0fcb-320d-4206-badf-66afb98e3fe2" />
 
 
 
