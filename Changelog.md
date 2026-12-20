@@ -5,6 +5,16 @@
 
 ---
 
+## [2.30.2] - 20.12.2026
+
+### Fixed / Poprawiono
+
+- **[EN]**  **Code optimization**
+- **[PL]**  **Optymalizacja kodu**
+
+
+---
+
 ## [2.30.1] - 12.12.2026
 
 ### Fixed / Poprawiono -- SunGo Terminal
